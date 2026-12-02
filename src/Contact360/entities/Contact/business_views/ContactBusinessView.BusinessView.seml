@@ -1,0 +1,205 @@
+_package: Contact360.entities.Contact.business_views
+_type: BusinessView
+_name: ContactBusinessView
+entity: Contact360.entities.Contact.Contact
+rootLabel: Dealer contacts
+rootPluralLabel: Dealer contacts
+displayRootNodeAs: ICON_LABEL
+label: Dealer contact
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Contact
+  entity: Contact360.entities.Contact.Contact
+  actionSet: Contact360.entities.Contact.action_sets.ContactActionSet
+  collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+  form: Contact360.entities.Contact.forms.ContactGlanceForm
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  - _name: FormConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: BY_FORM
+  - _name: AdvancedConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: ADVANCED
+  - _name: SemqlConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: SEMQL
+  overrideDefaultSort: false
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: true
+  businessEntityBuiltInFilters:
+  - _type: BusinessEntityBuiltInFilter
+    _name: Inactive
+    label: Inactive dealer contacts
+    description: Contacts that a source marks as having left the dealership.
+    semQlCondition: ContactStatus = 'INACTIVE'
+    visible: true
+  - _type: BusinessEntityBuiltInFilter
+    _name: NotInSalesforce
+    label: Not yet in Salesforce
+    description: Golden contacts known to CPQ or Data 360 but not to Salesforce.
+    semQlCondition: SalesforceContactId IS NULL
+    visible: true
+  - _type: BusinessEntityBuiltInFilter
+    _name: NoEmail
+    label: No email
+    description: Contacts that can only be matched on phone, name and dealer.
+    semQlCondition: Email IS NULL
+    visible: true
+  transitions:
+  - _type: BusinessViewTransition
+    _name: SignedContracts
+    label: Signed contract
+    useCustomLabel: true
+    transitionPath: SignedContract
+    transitionType: FULLY_QUALIFIED
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: SignedContractsEnt
+      entity: Contact360.entities.Contract.Contract
+      actionSet: Contact360.entities.Contract.action_sets.ContractActionSet
+      collection: Contact360.entities.Contract.collection_views.ContractCollectionView
+      form: Contact360.entities.Contract.forms.ContractForm
+      displayCard: Contact360.entities.Contract.display_cards.ContractDisplayCard
+      outlineVisible: false
+      displayRecordCount: ALWAYS
+      businessEntitySearchConfigs:
+      - _name: TextConfig
+        _type: BusinessEntitySearchTypeConfig
+        searchType: TEXT
+      overrideDefaultSort: false
+      enableUserDefinedSort: true
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false
+    pluralLabel: Signed contracts
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    iconUrl: images://Contact360/ent-contract-v1.svg
+    visibleInFormTabCondition: any SignedContract has (1=1)
+  - _type: BusinessViewTransition
+    _name: MasterRecords
+    transitionType: FULLY_QUALIFIED
+    transitionPath: MasterRecords
+    useCustomLabel: true
+    label: Contributing sources
+    pluralLabel: Contributing sources
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    iconUrl: images://mdi/puzzle.svg
+    filter: '1 = 1'
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: ContactMaster
+      entity: Contact360.entities.Contact.Contact
+      collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+      form: Contact360.entities.Contact.forms.ContactForm
+      displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      outlineVisible: false
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false
+      businessEntitySearchConfigs:
+      - _name: TextConfig
+        _type: BusinessEntitySearchTypeConfig
+        searchType: TEXT
+      transitions:
+      - _type: BusinessViewTransition
+        _name: SourceRecords
+        transitionType: FULLY_QUALIFIED
+        transitionPath: SourceRecords
+        useCustomLabel: true
+        label: Source records
+        pluralLabel: Source records
+        displayFormTabAs: ICON_LABEL
+        displayTransitionNodeAs: ICON_LABEL
+        iconUrl: images://mdi/database-arrow-right.svg
+        filter: '1 = 1'
+        businessViewEntity:
+          _type: BusinessViewEntity
+          _name: ContactSource
+          entity: Contact360.entities.Contact.Contact
+          collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+          form: Contact360.entities.Contact.forms.ContactForm
+          displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+          displayRecordCount: ALWAYS
+          enableUserDefinedSort: true
+          outlineVisible: false
+          overrideDefaultSort: false
+          listAllowed: true
+          tableAllowed: true
+          gridAllowed: false
+          businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+      - _type: BusinessViewTransition
+        _name: MasterHistory
+        transitionType: FULLY_QUALIFIED
+        transitionPath: MasterHistoryRecords
+        useCustomLabel: true
+        label: Source history
+        pluralLabel: Source history
+        displayFormTabAs: ICON_LABEL
+        displayTransitionNodeAs: ICON_LABEL
+        iconUrl: images://mdi/history.svg
+        filter: '1 = 1'
+        businessViewEntity:
+          _type: BusinessViewEntity
+          _name: ContactMasterHist
+          entity: Contact360.entities.Contact.Contact
+          collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+          form: Contact360.entities.Contact.forms.ContactForm
+          displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+          displayRecordCount: ALWAYS
+          enableUserDefinedSort: true
+          outlineVisible: false
+          overrideDefaultSort: false
+          listAllowed: true
+          tableAllowed: true
+          gridAllowed: false
+          businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+  - _type: BusinessViewTransition
+    _name: GoldenHistory
+    transitionType: FULLY_QUALIFIED
+    transitionPath: GoldenHistoryRecords
+    useCustomLabel: true
+    label: Change history
+    pluralLabel: Change history
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    iconUrl: images://mdi/history.svg
+    filter: '1 = 1'
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: ContactGoldenHist
+      entity: Contact360.entities.Contact.Contact
+      collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+      form: Contact360.entities.Contact.forms.ContactForm
+      displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      outlineVisible: false
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false
+      businessEntitySearchConfigs:
+      - _name: TextConfig
+        _type: BusinessEntitySearchTypeConfig
+        searchType: TEXT
+enableHierarchyView: false
+useHierarchyOnOpen: false

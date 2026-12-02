@@ -1,0 +1,40 @@
+_package: Contact360.model_diagrams
+_type: ModelDiagram
+_name: MasterEntities
+label: Contact360
+description: Dealer contacts mastered across CPQ, Salesforce and Data 360, and the CPQ contracts that name a golden contact as signer.
+attributeNameFormat: LABEL
+entityNameFormat: LABEL
+referenceRoleNameFormat: LABEL
+referenceNameFormat: LABEL
+showAttributeDataType: false
+showForeignAttribute: true
+showInheritLinkName: false
+showInheritedAttributes: true
+showReferenceCardinality: true
+showReferenceName: false
+showReferenceRoles: true
+entityShapes:
+- _type: EntityShape
+  _name: Contact
+  entity: Contact360.entities.Contact.Contact
+  borderColor: '#0072CE'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: -600
+    y: -400
+  width: -1
+- _type: EntityShape
+  _name: Contract
+  entity: Contact360.entities.Contract.Contract
+  borderColor: '#0B2341'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: -80
+    y: -400
+  width: -1
+referenceLinks:
+- bendPoints: []
+  reference: Contact360.references.ContractHasSigner

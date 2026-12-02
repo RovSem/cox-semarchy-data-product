@@ -1,0 +1,16 @@
+_package: Contact360.list_of_values
+_type: LOVType
+_name: ContractStatus
+label: Contract status
+description: CPQ contract status, as received from CPQ.
+length: 20
+lovValues:
+- code: DRAFT
+  label: Draft
+  description: Quote being prepared in CPQ
+- code: PENDING_SIGNATURE
+  label: Pending signature
+  description: Sent to the dealer, waiting for the signer
+- code: ACTIVE
+  label: Active
+  description: Signed and in force

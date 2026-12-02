@@ -1,0 +1,261 @@
+_package: Contact360.entities.Contact.collection_views
+_type: CollectionView
+_name: ContactCollectionView
+entity: Contact360.entities.Contact.Contact
+default: true
+displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Dealer contact
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: IdColumn
+  _name: GoldenId
+  label: Record id
+  value: ContactID
+  useCustomLabel: true
+  dataType: INTEGER
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: FirstName
+  value: FirstName
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: LastName
+  value: LastName
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: Title
+  value: Title
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: Email
+  value: Email
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: Phone
+  value: Phone
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: Mobile
+  value: Mobile
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: DealerAccountName
+  value: DealerAccountName
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: CpqAccountId
+  value: CpqAccountId
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: SalesforceAccountId
+  value: SalesforceAccountId
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: City
+  value: City
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: State
+  value: State
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: ContactStatus
+  value: ContactStatus
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE ContactStatus WHEN 'ACTIVE' THEN '#2E7D32' WHEN 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: SourceStatus
+  value: SourceStatus
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: CpqContactId
+  value: CpqContactId
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: SalesforceContactId
+  value: SalesforceContactId
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: Data360IndividualId
+  value: Data360IndividualId
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: DateColumn
+  _name: LastEngagementDate
+  value: LastEngagementDate
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: DateColumn
+  _name: SourceLastModified
+  value: SourceLastModified
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: EmailNorm
+  value: EmailNorm
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: PhoneNorm
+  value: PhoneNorm
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: FirstNameStd
+  value: FirstNameStd
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: LastNameStd
+  value: LastNameStd
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: DealerAccountNorm
+  value: DealerAccountNorm
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE WHEN ContactStatus = 'INACTIVE' THEN '#78909C' END
+    textColorValueInterpreter: SEMQL

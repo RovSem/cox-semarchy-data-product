@@ -1,0 +1,138 @@
+_package: Contact360.workflows
+_type: Workflow
+_name: ValidationContact
+label: Dealer contact validation
+workflowAdminRole: DataSteward
+notifications:
+  workflowAdminOnDueDate: false
+generalProperties:
+  attachmentMaxFileCount: 5
+  attachmentMaxFileSize: 10000
+  attachmentMimeTypes: '*'
+retentionPolicy:
+  retentionTimeUnit: DAYS
+  retentionType: FOREVER
+dataScope:
+- entity: Contact360.entities.Contact.Contact
+  _type: RootEntity
+  _name: Contact
+  cardinality: SINGLE_RECORD
+  displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+  childEntities:
+  - ref: Contact360.references.ContractHasSigner
+steps:
+- _type: StartFromSelectionEvent
+  _name: Start
+  position:
+    x: -520
+    y: -80
+  label: Submit for validation
+  initiatorRequiredRole: DataSteward
+  defaultPriority: NORMAL
+  authoredEntity: Contact360.entities.Contact.Contact
+  selectionSourceType: GOLDEN_DATA
+  conditionOnSelection: '1=1'
+  startupParameters:
+    attachmentParamRequired: false
+    attachmentParamSupported: false
+    commentParamRequired: false
+    commentParamSupported: false
+    descriptionParamSupported: false
+    dueDateParamRequired: false
+    dueDateParamSupported: false
+    nextTaskAssigneeRequired: false
+    nextTaskAssigneeSupported: false
+    priorityParamSupported: false
+    showWaitDialog: true
+  transition:
+    _type: StartEventTransition
+    _name: outgoing
+    toStep: Contact360.workflows.ValidationContact.Review
+    bendPoints: []
+- _type: EndEvent
+  _name: End
+  position:
+    x: 520
+    y: -80
+- _type: UserTask
+  _name: Review
+  label: Review and validate the dealer contact
+  icon: images://mdi/clipboard-check-outline.svg
+  position:
+    x: -260
+    y: -80
+  application: Contact360.applications.Contact360
+  assigneeRequiredRole: DataSteward
+  assigneeCanRelease: true
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 0
+    toAdmin: false
+    toCandidatesOrAssignee: false
+    toRole: ''
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  taskType: DATA_AUTHORING
+  entity: Contact360.entities.Contact.Contact
+  stepper: Contact360.entities.Contact.steppers.AuthorContact
+  myTasksConfiguration:
+    collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+  transitions:
+  - _type: UserTaskTransition
+    _name: Approve
+    label: Approve
+    toStep: Contact360.workflows.ValidationContact.Publish
+    userTaskCompletionRequired: true
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: true
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: false
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints: []
+  - _type: UserTaskTransition
+    _name: Reject
+    label: Reject
+    toStep: Contact360.workflows.ValidationContact.End
+    userTaskCompletionRequired: true
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: true
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: false
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints:
+    - x: -30
+      y: -200
+    - x: 210
+      y: -195
+- _type: SubmitAutomation
+  _name: Publish
+  label: Publish
+  position:
+    x: 300
+    y: -45
+  integrationJob: Contact360.model_jobs.INGEST_WKF
+  submitUserExpression: WorkflowInstance.InitiatorName
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    label: Outgoing
+    toStep: Contact360.workflows.ValidationContact.End
+    bendPoints: []

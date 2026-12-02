@@ -1,0 +1,24 @@
+_package: Contact360.references
+_type: Reference
+label: Contract - Signer
+_name: ContractHasSigner
+description: The golden dealer contact who signs this contract.
+documentation: The golden dealer contact who signs this contract.
+deletePropagation: RESTRICT
+fromEntity: Contact360.entities.Contract.Contract
+fromRoleName: SignedContract
+fromRoleLabel: Signed contract
+fromRolePluralLabel: Signed contracts
+physicalName: CONTRACTHASSIGNER
+toEntity: Contact360.entities.Contact.Contact
+toRoleName: Signer
+toRolePhysicalName: SIGNER_ID
+toRoleLabel: Signer
+validationScope: PRE_CONSO
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Signer
+  entity: Contact360.entities.Contact.Contact
+  label: Signer
+  physicalName: SIGNER_ID
+  searchable: true

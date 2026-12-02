@@ -1,0 +1,26 @@
+_package: Contact360.model_priv_grants
+_name: DataSteward
+_type: DataProductPrivGrant
+roleName: DataSteward
+label: Contact360 Data Steward
+description: Approves or rejects suggested matches, merges and splits dealer contacts, and maintains contacts and contracts.
+dataAdminRole: true
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: Contact360.entities.Contact.Contact
+  _name: Contact
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: true
+  exportAllowed: true
+  removeAllowed: true
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: Contact360.entities.Contract.Contract
+  _name: Contract
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: true
+  exportAllowed: true
+  removeAllowed: true
+  defaultAccessType: READ_WRITE

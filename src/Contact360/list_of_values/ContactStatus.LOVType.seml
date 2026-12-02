@@ -1,0 +1,13 @@
+_package: Contact360.list_of_values
+_type: LOVType
+_name: ContactStatus
+label: Contact status
+description: Whether the dealer contact still works at the dealership. Inactive in any source wins.
+length: 10
+lovValues:
+- code: ACTIVE
+  label: Active
+  description: The person works at the dealership
+- code: INACTIVE
+  label: Inactive
+  description: At least one source says the person left the dealership

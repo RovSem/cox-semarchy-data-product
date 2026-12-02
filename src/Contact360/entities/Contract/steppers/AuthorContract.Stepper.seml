@@ -1,0 +1,38 @@
+_package: Contact360.entities.Contract.steppers
+_type: Stepper
+_name: AuthorContract
+entity: Contact360.entities.Contract.Contract
+label: Contracts
+rootStep:
+  _type: CollectionStep
+  _name: ContractCollection
+  label: Contracts
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: Contact360.entities.Contract.collection_views.ContractCollectionView
+  defaultDisplayType: TABLE
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  displayGridAllowed: false
+  displayListAllowed: true
+  displayTableAllowed: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: Contract
+    label: Contract
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: Contact360.entities.Contract.forms.ContractForm.Contract
+    formStepValidations:
+    - validationType: CHECK
+      validator: Contact360.entities.Contract.validations.TermOrder
+      executedOnDataChange: true
+      executedOnFormOpen: true

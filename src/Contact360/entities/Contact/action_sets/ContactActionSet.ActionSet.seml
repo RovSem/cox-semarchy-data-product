@@ -1,0 +1,100 @@
+_package: Contact360.entities.Contact.action_sets
+_type: ActionSet
+_name: ContactActionSet
+entity: Contact360.entities.Contact.Contact
+label: Contact actions
+defaultActionSet: true
+actions:
+- _type: CreateAction
+  _name: Create
+  label: Create
+  useCustomLabel: true
+  stepper: Contact360.entities.Contact.steppers.AuthorContact
+  createMultiple: false
+  createdRecordType: GOLDEN
+  waitDialogEnabled: false
+  allowOtherPublishers: true
+- _type: EditAction
+  _name: Edit
+  label: Edit
+  useCustomLabel: true
+  stepper: Contact360.entities.Contact.steppers.AuthorContact
+  multipleSelectionAllowed: true
+  availableForGoldenData: true
+  availableForMasterData: false
+  availableForErrorData: false
+  waitDialogEnabled: false
+- _type: MassUpdateAction
+  _name: MassUpdate
+  label: Mass update
+  useCustomLabel: true
+  stepper: Contact360.entities.Contact.steppers.AuthorContact
+  availableForGoldenData: true
+  availableForErrorData: false
+  availableForMasterData: false
+  waitDialogEnabled: false
+- _type: DeleteAction
+  _name: Delete
+  label: Delete
+  useCustomLabel: true
+  multipleSelectionAllowed: true
+  deleteType: HARD_DELETE
+  waitDialogEnabled: false
+  availableForGoldenData: true
+  availableForMasterData: false
+- _type: ExportAction
+  _name: Export
+  label: Export
+  useCustomLabel: true
+  waitDialogEnabled: false
+- _type: ImportAction
+  _name: Import
+  label: Import
+  useCustomLabel: true
+  importMode: CREATE_AND_UPDATE
+  stepper: Contact360.entities.Contact.steppers.AuthorContact
+  importedRecordType: MASTER
+  waitDialogEnabled: false
+  allowOtherPublishers: true
+- _type: StartWorkflowEntityAction
+  _name: SubmitContactForValidation
+  label: Submit for validation
+  useCustomLabel: true
+  startEvent: Contact360.workflows.ValidationContact.Start
+  waitDialogEnabled: false
+- _type: DirectConfirmDupsAction
+  _name: DirectConfirmDuplicates
+  label: Direct confirmation
+  useCustomLabel: false
+  waitDialogEnabled: false
+- _type: ReviewAndConfirm
+  _name: ReviewAndConfirm
+  label: Review and confirm duplicates
+  useCustomLabel: true
+  dupsManager: Contact360.entities.Contact.dups_managers.ManageContactDups
+  enableEdit: true
+  mandateConfirmAll: false
+  waitDialogEnabled: false
+- _type: MergeOrSplit
+  _name: MergeOrSplit
+  label: Merge or split
+  useCustomLabel: true
+  dupsManager: Contact360.entities.Contact.dups_managers.ManageContactDups
+  enableEdit: true
+  waitDialogEnabled: false
+- _type: ReviewSuggestions
+  _name: ReviewSuggestions
+  label: Review suggestions
+  useCustomLabel: true
+  dupsManager: Contact360.entities.Contact.dups_managers.ManageContactDups
+  enableEdit: true
+  waitDialogEnabled: false
+  onAcceptPromptGoldenId: false
+  mandateResolveAllSuggestions: false
+- _type: ExplainRecordAction
+  _name: ExplainRecord
+  label: Explain record
+  useCustomLabel: true
+  displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+  formTab: Contact360.entities.Contact.forms.ContactForm.Contact
+  waitDialogEnabled: false

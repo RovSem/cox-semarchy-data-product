@@ -1,0 +1,9 @@
+_package: Contact360.entities.Contact.validations
+_name: EmailFormat
+_type: SemQLValidation
+entity: Contact360.entities.Contact.Contact
+label: Email looks valid
+description: The email address is not in a valid format.
+validationScope: POST_CONSO
+validationLabel: The email address is not in a valid format.
+condition: Email IS NULL OR Email LIKE '%_@_%._%'

@@ -1,0 +1,16 @@
+_package: Contact360.list_of_values
+_type: LOVType
+_name: ContractType
+label: Contract type
+description: Kind of CPQ contract.
+length: 10
+lovValues:
+- code: NEW
+  label: New
+  description: First contract for this product
+- code: RENEWAL
+  label: Renewal
+  description: Renews an existing contract
+- code: ADD_ON
+  label: Add-on
+  description: Adds a product to an existing relationship

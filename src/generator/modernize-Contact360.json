@@ -1,0 +1,47 @@
+{
+  "app": {
+    "theme": {
+      "primaryColor": "md:blue 700",
+      "secondaryColor": "md:light-blue 500",
+      "errorColor": "md:red 800",
+      "titleBarDefaultColor": "css: #0B2341",
+      "titleBarDefaultContrastColor": "css: #FFFFFF",
+      "titleBarAuthoringColor": "css: #0072CE",
+      "titleBarAuthoringContrastColor": "css: #FFFFFF",
+      "titleBarErrorColor": "css: #C62828",
+      "titleBarErrorContrastColor": "css: #FFFFFF"
+    },
+    "favIcon": "images://Contact360/favicon-v1.svg",
+    "quick_links_color": "md:blue"
+  },
+  "grid": true,
+  "entities": {
+    "Contact": {
+      "colors": {
+        "ContactStatus": {
+          "ACTIVE": "#2E7D32",
+          "INACTIVE": "#78909C"
+        }
+      },
+      "glance": {
+        "semql": "'<div style=\"background:#E8F3FC;border:1px solid #B8DAF3;border-left:6px solid #0072CE;border-radius:10px;padding:14px 20px\">' || '<div style=\"font-size:20px;font-weight:600;color:#1F2A44\">' || COALESCE(FirstName, '') || ' ' || COALESCE(LastName, '') || '</div><div style=\"font-size:14px;color:#37474F;margin-top:2px\">' || COALESCE(Title, 'No title') || ' - ' || COALESCE(DealerAccountName, 'No dealership') || '</div><div style=\"font-size:13px;color:#546E7A;margin:4px 0 10px 0\">' || COALESCE(Email, 'No email') || ' | ' || COALESCE(Phone, 'No phone') || '</div><div>' || CASE WHEN ContactStatus = 'INACTIVE' THEN '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#78909C;color:#FFFFFF\">' || 'Inactive - left the dealership' || '</span>' ELSE '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#2E7D32;color:#FFFFFF\">' || 'Active' || '</span>' END || CASE WHEN SalesforceContactId IS NOT NULL THEN '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#0072CE;color:#FFFFFF\">' || '&#10003; Salesforce' || '</span>' ELSE '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#ECEFF1;color:#607D8B;border:1px solid #CFD8DC\">' || 'Not in Salesforce' || '</span>' END || CASE WHEN CpqContactId IS NOT NULL THEN '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#0072CE;color:#FFFFFF\">' || '&#10003; CPQ' || '</span>' ELSE '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#ECEFF1;color:#607D8B;border:1px solid #CFD8DC\">' || 'Not in CPQ' || '</span>' END || CASE WHEN Data360IndividualId IS NOT NULL THEN '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#0072CE;color:#FFFFFF\">' || '&#10003; Data 360' || '</span>' ELSE '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#ECEFF1;color:#607D8B;border:1px solid #CFD8DC\">' || 'Not in Data 360' || '</span>' END || '<span style=\"display:inline-block;border-radius:12px;padding:3px 12px;margin:0 8px 4px 0;font-size:12px;font-weight:600;background:#0B2341;color:#FFFFFF\">' || SEM_CAST_STRING(lookup count from SignedContract end) || CASE WHEN lookup count from SignedContract end = 1 THEN ' signed contract' ELSE ' signed contracts' END || '</span>' || '</div></div>'",
+        "height": 150,
+        "label": "Dealer contact at a glance"
+      }
+    },
+    "Contract": {
+      "colors": {
+        "ContractStatus": {
+          "DRAFT": "#546E7A",
+          "PENDING_SIGNATURE": "#B26A00",
+          "ACTIVE": "#2E7D32"
+        }
+      },
+      "glance": {
+        "semql": "'<table style=\"border-collapse:collapse;width:100%\"><tr><td style=\"background:' || CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'OK' THEN '#2E7D32' WHEN 'DUPLICATE' THEN '#B26A00' ELSE '#C62828' END || ';color:#FFFFFF;padding:14px 22px;border-radius:10px 10px 0 0\"><div style=\"font-size:11px;letter-spacing:2px\">SIGNER CHECK</div><div style=\"font-size:26px;font-weight:700\">' || CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'OK' THEN 'SIGNER OK' WHEN 'INACTIVE' THEN 'INACTIVE SIGNER' WHEN 'DUPLICATE' THEN 'DUPLICATE SIGNER KEY' ELSE 'NO SIGNER' END || '</div><div style=\"font-size:13px;margin-top:2px\">' || 'Signer: ' || COALESCE(Signer.FirstName || ' ' || Signer.LastName, 'not resolved') || COALESCE(' - ' || Signer.Title, '') || '</div></td></tr><tr><td style=\"background:#F5F7FA;border:1px solid #E3E8EE;border-radius:0 0 10px 10px;padding:12px 6px\"><table style=\"border-collapse:separate;border-spacing:8px 0\"><tr>' || '<td style=\"background:#FFFFFF;border:1px solid #DDE3EA;border-top:3px solid #0072CE;border-radius:6px;padding:8px 16px;min-width:140px\"><div style=\"font-size:11px;color:#5F6B7A;letter-spacing:1px\">CONTRACT STATUS</div><div style=\"font-size:16px;font-weight:600;color:#1F2A44\">' || COALESCE(CASE ContractStatus WHEN 'DRAFT' THEN 'Draft' WHEN 'PENDING_SIGNATURE' THEN 'Pending signature' WHEN 'ACTIVE' THEN 'Active' END, 'Not set') || '</div></td>' || '<td style=\"background:#FFFFFF;border:1px solid #DDE3EA;border-top:3px solid #0B2341;border-radius:6px;padding:8px 16px;min-width:140px\"><div style=\"font-size:11px;color:#5F6B7A;letter-spacing:1px\">PRODUCT</div><div style=\"font-size:16px;font-weight:600;color:#1F2A44\">' || COALESCE(ProductFamily, 'Not set') || '</div></td>' || '<td style=\"background:#FFFFFF;border:1px solid #DDE3EA;border-top:3px solid #00AEEF;border-radius:6px;padding:8px 16px;min-width:140px\"><div style=\"font-size:11px;color:#5F6B7A;letter-spacing:1px\">TERM</div><div style=\"font-size:16px;font-weight:600;color:#1F2A44\">' || COALESCE(SEM_CAST_STRING(TermStart), '?') || ' to ' || COALESCE(SEM_CAST_STRING(TermEnd), '?') || '</div></td>' || '</tr></table></td></tr></table>'",
+        "height": 180,
+        "label": "Signer check"
+      }
+    }
+  }
+}

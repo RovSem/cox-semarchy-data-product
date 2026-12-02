@@ -1,0 +1,113 @@
+_package: Contact360.entities.Contract
+_type: Entity
+_name: Contract
+label: Contract
+pluralLabel: Contracts
+entityType: BASIC
+physicalTableName: CONTRACT
+iconUrl: images://Contact360/ent-contract-v1.svg
+description: |-
+  CPQ quote/contract that names one dealer contact as signer. The signer resolves to the golden contact, not to whichever duplicate the rep picked in CPQ. Phase 1 contract data is representative only.
+
+  AI agent instructions: To answer 'who is on this contract', follow Signer to the golden contact. Flag the contract when the signer is inactive, under duplicate review, or when the CPQ key the rep picked is a duplicate of the golden contact's surviving CPQ key.
+documentation: |-
+  CPQ quote/contract that names one dealer contact as signer. The signer resolves to the golden contact, not to whichever duplicate the rep picked in CPQ. Phase 1 contract data is representative only.
+
+  AI agent instructions: To answer 'who is on this contract', follow Signer to the golden contact. Flag the contract when the signer is inactive, under duplicate review, or when the CPQ key the rep picked is a duplicate of the golden contact's surviving CPQ key.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: ContractNumber
+  label: CPQ contract number
+  physicalName: CONTRACT_NUMBER
+  dataType: String
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: CPQ contract number
+  documentation: CPQ contract number
+  length: 30
+- _type: EntityAttribute
+  _name: DealerAccountName
+  label: Dealership
+  physicalName: DEALER_ACCOUNT_NAME
+  dataType: String
+  length: 200
+  mandatory: false
+  searchable: true
+  description: Dealership
+  documentation: Dealership
+- _type: EntityAttribute
+  _name: CpqAccountId
+  label: CPQ dealer account ID
+  physicalName: CPQ_ACCOUNT_ID
+  dataType: String
+  length: 30
+  mandatory: false
+  searchable: true
+  description: CPQ dealer account ID
+  documentation: CPQ dealer account ID
+- _type: EntityAttribute
+  _name: ProductFamily
+  label: Product family
+  physicalName: PRODUCT_FAMILY
+  dataType: String
+  length: 100
+  mandatory: false
+  searchable: true
+  description: Product family
+  documentation: Product family
+- _type: EntityAttribute
+  _name: ContractType
+  label: Contract type
+  physicalName: CONTRACT_TYPE
+  dataType: Contact360.list_of_values.ContractType
+  mandatory: false
+  lovValidationScope: PRE_CONSO
+  searchable: true
+  description: Contract type
+  documentation: Contract type
+- _type: EntityAttribute
+  _name: ContractStatus
+  label: Status
+  physicalName: CONTRACT_STATUS
+  dataType: Contact360.list_of_values.ContractStatus
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  lovValidationScope: PRE_CONSO
+  searchable: true
+  description: Status
+  documentation: Status
+- _type: EntityAttribute
+  _name: TermStart
+  label: Term start
+  physicalName: TERM_START
+  dataType: Date
+  mandatory: false
+  searchable: true
+  description: Term start
+  documentation: Term start
+- _type: EntityAttribute
+  _name: TermEnd
+  label: Term end
+  physicalName: TERM_END
+  dataType: Date
+  mandatory: false
+  searchable: true
+  description: Term end
+  documentation: Term end
+- _type: EntityAttribute
+  _name: SignerCpqContactId
+  label: Signer key picked in CPQ
+  physicalName: SIGNER_CPQ_CONTACT_ID
+  dataType: String
+  length: 30
+  mandatory: false
+  searchable: true
+  description: The CPQ contact ID the rep picked as signer, kept as evidence. Compared with the golden contact's surviving CPQ key.
+  documentation: The CPQ contact ID the rep picked as signer, kept as evidence. Compared with the golden contact's surviving CPQ key.
+primaryKey: Contact360.entities.Contract.Contract.ContractNumber
+sourceIdGeneration:
+  mode: MANUAL

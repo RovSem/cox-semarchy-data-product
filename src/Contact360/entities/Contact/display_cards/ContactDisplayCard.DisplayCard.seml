@@ -1,0 +1,19 @@
+_package: Contact360.entities.Contact.display_cards
+_type: DisplayCard
+_name: ContactDisplayCard
+entity: Contact360.entities.Contact.Contact
+default: true
+primaryTextExpression: COALESCE(FirstName, '') || ' ' || COALESCE(LastName, '')
+avatarImageValue: CASE WHEN ContactStatus = 'INACTIVE' THEN 'images://Contact360/ent-contact-inactive-v1.svg' ELSE 'images://Contact360/ent-contact-v1.svg' END
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: SEMQL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+secondaryTextExpression: COALESCE(Title, '') || COALESCE(' - ' || DealerAccountName, '')
+supportingTextExpression: COALESCE(Email, Phone, '')

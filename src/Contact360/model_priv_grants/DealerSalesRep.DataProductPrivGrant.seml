@@ -1,0 +1,25 @@
+_package: Contact360.model_priv_grants
+_name: DealerSalesRep
+_type: DataProductPrivGrant
+roleName: DealerSalesRep
+label: Dealer Sales Rep
+description: Searches golden dealer contacts before creating one in Salesforce, and consults contracts.
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: Contact360.entities.Contact.Contact
+  _name: Contact
+  checkoutAllowed: true
+  createAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ
+- _type: EntityPrivGrant
+  entity: Contact360.entities.Contract.Contract
+  _name: Contract
+  checkoutAllowed: true
+  createAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ

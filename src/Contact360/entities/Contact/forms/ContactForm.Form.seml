@@ -1,0 +1,249 @@
+_package: Contact360.entities.Contact.forms
+_type: Form
+_name: ContactForm
+entity: Contact360.entities.Contact.Contact
+default: true
+formTabs:
+- _type: FormTab
+  _name: Contact
+  label: Dealer contact
+  documentationInterpreter: LITERAL
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://Contact360/ent-contact-v1.svg
+  labelWidth: '150'
+  content:
+  - _type: FormContainer
+    _name: Main
+    layoutDirection: COLUMN
+    content:
+    - _type: FormSection
+      _name: InactiveNotice
+      label: ' '
+      layoutDirection: COLUMN
+      visibleValue: ContactStatus = 'INACTIVE'
+      visibleValueInterpreter: SEMQL
+      content:
+      - _type: MarkdownField
+        _name: InactiveNoticeText
+        value: '''**Inactive dealer contact.** At least one source says this person left the dealership ('' || COALESCE(SourceStatus, ''status'') || ''). Do not name them as a contract signer.'''
+        useCustomLabel: true
+        label: ' '
+        dataType: STRING
+        authoringMode: force-read-only
+    - _type: FormSection
+      _name: Sec1
+      label: Person
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S1Row1
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: FirstName
+          value: FirstName
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: LastName
+          value: LastName
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: Title
+          value: Title
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      - _type: FormContainer
+        _name: S1Row2
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: ContactStatus
+          value: ContactStatus
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            textColor: CASE ContactStatus WHEN 'ACTIVE' THEN '#2E7D32' WHEN 'INACTIVE' THEN '#78909C' END
+            textColorValueInterpreter: SEMQL
+          relativeWidth: 33
+      documentation: Status is inactive as soon as any source says the person left the dealership.
+      documentationInterpreter: LITERAL
+    - _type: FormSection
+      _name: Sec2
+      label: Reach
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S2Row1
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: Email
+          value: Email
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: Phone
+          value: Phone
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: Mobile
+          value: Mobile
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+    - _type: FormSection
+      _name: Sec3
+      label: Dealership (source attributes)
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S3Row1
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: DealerAccountName
+          value: DealerAccountName
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: City
+          value: City
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: State
+          value: State
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      - _type: FormContainer
+        _name: S3Row2
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: CpqAccountId
+          value: CpqAccountId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: SalesforceAccountId
+          value: SalesforceAccountId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      documentation: Dealer account mastering is a later phase; these values are kept as received.
+      documentationInterpreter: LITERAL
+    - _type: FormSection
+      _name: Sec4
+      label: Source keys
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S4Row1
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: CpqContactId
+          value: CpqContactId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: SalesforceContactId
+          value: SalesforceContactId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: Data360IndividualId
+          value: Data360IndividualId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      documentation: Every system can find its own record from the golden contact. All merged keys are listed under Contributing sources.
+      documentationInterpreter: LITERAL
+    - _type: FormSection
+      _name: Sec5
+      label: Activity
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S5Row1
+        layoutDirection: ROW
+        content:
+        - _type: DateField
+          _name: LastEngagementDate
+          value: LastEngagementDate
+          useCustomLabel: false
+          dataType: DATE
+          relativeWidth: 33
+        - _type: DateField
+          _name: SourceLastModified
+          value: SourceLastModified
+          useCustomLabel: false
+          dataType: DATE
+          relativeWidth: 33
+        - _type: TextField
+          _name: SourceStatus
+          value: SourceStatus
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+    - _type: FormSection
+      _name: Sec6
+      label: Matching (technical)
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S6Row1
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: EmailNorm
+          value: EmailNorm
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: PhoneNorm
+          value: PhoneNorm
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: FirstNameStd
+          value: FirstNameStd
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      - _type: FormContainer
+        _name: S6Row2
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: LastNameStd
+          value: LastNameStd
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: DealerAccountNorm
+          value: DealerAccountNorm
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      documentation: Values standardized automatically for duplicate detection - not meant to be edited.
+      documentationInterpreter: LITERAL

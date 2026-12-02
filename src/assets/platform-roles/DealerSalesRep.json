@@ -1,0 +1,1 @@
+{"name": "DealerSalesRep", "label": "Dealer Sales Rep", "description": "Searches Contact360 golden dealer contacts before creating one in Salesforce, and consults CPQ contracts.", "emails": [], "grants": []}

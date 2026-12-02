@@ -1,0 +1,29 @@
+_package: Contact360.model_jobs
+_type: CertificationJob
+_name: INGEST_ALL
+jobType: INTEGRATION
+queueName: Default
+description: Loads, matches and consolidates dealer contacts and CPQ contracts.
+jobParams:
+- _name: V_USER_ROLES
+  _type: ModelJobParam
+  value: ''
+modelTasks:
+- entity: Contact360.entities.Contact.Contact
+  _type: ModelJobTask
+  _name: Contact
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: Contact360.entities.Contract.Contract
+  _type: ModelJobTask
+  _name: Contract
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true

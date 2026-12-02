@@ -1,0 +1,20 @@
+_package: Contact360.model_jobs
+_type: CertificationJob
+_name: INGEST_WKF
+jobType: INTEGRATION
+queueName: Default
+description: Publishes dealer contact changes approved by a data steward.
+jobParams:
+- _name: V_USER_ROLES
+  _type: ModelJobParam
+  value: ''
+modelTasks:
+- entity: Contact360.entities.Contact.Contact
+  _type: ModelJobTask
+  _name: Contact
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true

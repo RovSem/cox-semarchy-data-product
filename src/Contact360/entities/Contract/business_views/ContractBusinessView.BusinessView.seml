@@ -1,0 +1,63 @@
+_package: Contact360.entities.Contract.business_views
+_type: BusinessView
+_name: ContractBusinessView
+entity: Contact360.entities.Contract.Contract
+rootLabel: Contracts
+rootPluralLabel: Contracts
+displayRootNodeAs: ICON_LABEL
+label: Contract
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Contract
+  entity: Contact360.entities.Contract.Contract
+  actionSet: Contact360.entities.Contract.action_sets.ContractActionSet
+  collection: Contact360.entities.Contract.collection_views.ContractCollectionView
+  form: Contact360.entities.Contract.forms.ContractGlanceForm
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  displayCard: Contact360.entities.Contract.display_cards.ContractDisplayCard
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  - _name: FormConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: BY_FORM
+  - _name: AdvancedConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: ADVANCED
+  - _name: SemqlConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: SEMQL
+  overrideDefaultSort: false
+  enableUserDefinedSort: true
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: true
+  businessEntityBuiltInFilters:
+  - _type: BusinessEntityBuiltInFilter
+    _name: SignerAtRisk
+    label: Open contracts with a signer issue
+    description: Draft or pending-signature contracts whose signer is inactive, a duplicate or unresolved - fix before signature.
+    semQlCondition: ContractStatus IN ('DRAFT', 'PENDING_SIGNATURE') AND CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END <> 'OK'
+    visible: true
+  - _type: BusinessEntityBuiltInFilter
+    _name: SignerInactive
+    label: Inactive signer
+    description: Contracts whose signer has left the dealership or is not resolved.
+    semQlCondition: CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END IN ('INACTIVE', 'NO_SIGNER')
+    visible: true
+  - _type: BusinessEntityBuiltInFilter
+    _name: SignerDuplicate
+    label: Duplicate signer key
+    description: The rep picked a CPQ contact that is a duplicate of the golden contact.
+    semQlCondition: CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END = 'DUPLICATE'
+    visible: true
+  - _type: BusinessEntityBuiltInFilter
+    _name: PendingSignature
+    label: Pending signature
+    description: Contracts sent to the dealer and waiting for the signer.
+    semQlCondition: ContractStatus = 'PENDING_SIGNATURE'
+    visible: true
+enableHierarchyView: false
+useHierarchyOnOpen: false

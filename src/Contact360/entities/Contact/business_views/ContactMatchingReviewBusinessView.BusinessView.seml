@@ -1,0 +1,164 @@
+_package: Contact360.entities.Contact.business_views
+_type: BusinessView
+_name: ContactMatchingReviewBusinessView
+entity: Contact360.entities.Contact.Contact
+rootLabel: Dealer contacts — suspect duplicates
+rootPluralLabel: Dealer contacts — suspect duplicates
+displayRootNodeAs: ICON_LABEL
+label: Matching review
+description: Dealer contacts that were brought together automatically but with a lower certainty, worth a review.
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Contact
+  entity: Contact360.entities.Contact.Contact
+  actionSet: Contact360.entities.Contact.action_sets.ContactActionSet
+  collection: Contact360.entities.Contact.collection_views.ContactStewardshipCollectionView
+  form: Contact360.entities.Contact.forms.ContactGlanceForm
+  displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  businessEntityBuiltInFilters:
+  - _type: BusinessEntityBuiltInFilter
+    _name: SuggestedMerges
+    label: Suggestions to validate
+    description: Records the application suggests bringing together as the same record, waiting for confirmation.
+    semQlCondition: SuggestedMergeID IS NOT NULL
+    visible: true
+  - _type: BusinessEntityBuiltInFilter
+    _name: SuspectDuplicates
+    label: Suspect duplicates
+    description: Records brought together automatically with a lower certainty, worth a review.
+    semQlCondition: MastersCount > 1 and ConfirmationStatus = 'PARTIALLY_CONFIRMED'
+    visible: true
+  transitions:
+  - _type: BusinessViewTransition
+    _name: MasterRecords
+    transitionType: FULLY_QUALIFIED
+    transitionPath: MasterRecords
+    useCustomLabel: true
+    label: Contributing sources
+    pluralLabel: Contributing sources
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    iconUrl: images://mdi/puzzle.svg
+    filter: '1 = 1'
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: ContactMaster
+      entity: Contact360.entities.Contact.Contact
+      collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+      form: Contact360.entities.Contact.forms.ContactForm
+      displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      outlineVisible: false
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false
+      businessEntitySearchConfigs:
+      - _name: TextConfig
+        _type: BusinessEntitySearchTypeConfig
+        searchType: TEXT
+      transitions:
+      - _type: BusinessViewTransition
+        _name: SourceRecords
+        transitionType: FULLY_QUALIFIED
+        transitionPath: SourceRecords
+        useCustomLabel: true
+        label: Source records
+        pluralLabel: Source records
+        displayFormTabAs: ICON_LABEL
+        displayTransitionNodeAs: ICON_LABEL
+        iconUrl: images://mdi/database-arrow-right.svg
+        filter: '1 = 1'
+        businessViewEntity:
+          _type: BusinessViewEntity
+          _name: ContactSource
+          entity: Contact360.entities.Contact.Contact
+          collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+          form: Contact360.entities.Contact.forms.ContactForm
+          displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+          displayRecordCount: ALWAYS
+          enableUserDefinedSort: true
+          outlineVisible: false
+          overrideDefaultSort: false
+          listAllowed: true
+          tableAllowed: true
+          gridAllowed: false
+          businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+      - _type: BusinessViewTransition
+        _name: MasterHistory
+        transitionType: FULLY_QUALIFIED
+        transitionPath: MasterHistoryRecords
+        useCustomLabel: true
+        label: Source history
+        pluralLabel: Source history
+        displayFormTabAs: ICON_LABEL
+        displayTransitionNodeAs: ICON_LABEL
+        iconUrl: images://mdi/history.svg
+        filter: '1 = 1'
+        businessViewEntity:
+          _type: BusinessViewEntity
+          _name: ContactMasterHist
+          entity: Contact360.entities.Contact.Contact
+          collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+          form: Contact360.entities.Contact.forms.ContactForm
+          displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+          displayRecordCount: ALWAYS
+          enableUserDefinedSort: true
+          outlineVisible: false
+          overrideDefaultSort: false
+          listAllowed: true
+          tableAllowed: true
+          gridAllowed: false
+          businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+  - _type: BusinessViewTransition
+    _name: GoldenHistory
+    transitionType: FULLY_QUALIFIED
+    transitionPath: GoldenHistoryRecords
+    useCustomLabel: true
+    label: Change history
+    pluralLabel: Change history
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    iconUrl: images://mdi/history.svg
+    filter: '1 = 1'
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: ContactGoldenHist
+      entity: Contact360.entities.Contact.Contact
+      collection: Contact360.entities.Contact.collection_views.ContactCollectionView
+      form: Contact360.entities.Contact.forms.ContactForm
+      displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      outlineVisible: false
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false
+      businessEntitySearchConfigs:
+      - _name: TextConfig
+        _type: BusinessEntitySearchTypeConfig
+        searchType: TEXT
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  - _name: SemqlConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: SEMQL
+  overrideDefaultSort: false
+  enableUserDefinedSort: true
+  listAllowed: false
+  tableAllowed: true
+  gridAllowed: false

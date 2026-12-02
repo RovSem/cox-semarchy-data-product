@@ -1,0 +1,20 @@
+_package: Contact360.entities.Contact.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: MobileFillGap
+entity: Contact360.entities.Contact.Contact
+label: Mobile - fill the gap
+description: Salesforce wins, but an empty value never wins over a filled one.
+documentation: Salesforce wins, but an empty value never wins over a filled one.
+defaultRule: false
+consolidationStrategy: PREFERRED_PUBLISHER
+consolidationSkipNulls: true
+overrideStrategy: UNTIL_NEXT_USER_CHANGE
+attributes:
+- attributeName: Mobile
+publisherRankings:
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.SALESFORCE
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.CPQ
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.DATA360

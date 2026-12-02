@@ -1,0 +1,156 @@
+_package: Contact360.entities.Contract.forms
+_type: Form
+_name: ContractGlanceForm
+entity: Contact360.entities.Contract.Contract
+default: false
+formTabs:
+- _type: FormTab
+  _name: Contract
+  label: Contract
+  documentationInterpreter: LITERAL
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://Contact360/ent-contract-v1.svg
+  labelWidth: '150'
+  content:
+  - _type: FormContainer
+    _name: Main
+    layoutDirection: COLUMN
+    content:
+    - _type: FormSection
+      _name: SdpGlanceSection
+      label: Signer check
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: SdpGlanceSectionRow
+        layoutDirection: ROW
+        content:
+        - _type: MarkdownField
+          _name: SdpGlance
+          value: '''<table style="border-collapse:collapse;width:100%"><tr><td style="background:'' || CASE CASE WHEN Signer.ContactID IS NULL THEN ''NO_SIGNER'' WHEN Signer.ContactStatus = ''INACTIVE'' THEN ''INACTIVE'' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN ''DUPLICATE'' ELSE ''OK'' END WHEN ''OK'' THEN ''#2E7D32'' WHEN ''DUPLICATE'' THEN ''#B26A00'' ELSE ''#C62828'' END || '';color:#FFFFFF;padding:14px 22px;border-radius:10px 10px 0 0"><div style="font-size:11px;letter-spacing:2px">SIGNER CHECK</div><div style="font-size:26px;font-weight:700">'' || CASE CASE WHEN Signer.ContactID IS NULL THEN ''NO_SIGNER'' WHEN Signer.ContactStatus = ''INACTIVE'' THEN ''INACTIVE'' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN ''DUPLICATE'' ELSE ''OK'' END WHEN ''OK'' THEN ''SIGNER OK'' WHEN ''INACTIVE'' THEN ''INACTIVE SIGNER'' WHEN ''DUPLICATE'' THEN ''DUPLICATE SIGNER KEY'' ELSE ''NO SIGNER'' END || ''</div><div style="font-size:13px;margin-top:2px">'' || ''Signer: '' || COALESCE(Signer.FirstName || '' '' || Signer.LastName, ''not resolved'') || COALESCE('' - '' || Signer.Title, '''') || ''</div></td></tr><tr><td style="background:#F5F7FA;border:1px solid #E3E8EE;border-radius:0 0 10px 10px;padding:12px 6px"><table style="border-collapse:separate;border-spacing:8px 0"><tr>'' || ''<td style="background:#FFFFFF;border:1px solid #DDE3EA;border-top:3px solid #0072CE;border-radius:6px;padding:8px 16px;min-width:140px"><div style="font-size:11px;color:#5F6B7A;letter-spacing:1px">CONTRACT STATUS</div><div style="font-size:16px;font-weight:600;color:#1F2A44">'' || COALESCE(CASE ContractStatus WHEN ''DRAFT'' THEN ''Draft'' WHEN ''PENDING_SIGNATURE'' THEN ''Pending signature'' WHEN ''ACTIVE'' THEN ''Active'' END, ''Not set'') || ''</div></td>'' || ''<td style="background:#FFFFFF;border:1px solid #DDE3EA;border-top:3px solid #0B2341;border-radius:6px;padding:8px 16px;min-width:140px"><div style="font-size:11px;color:#5F6B7A;letter-spacing:1px">PRODUCT</div><div style="font-size:16px;font-weight:600;color:#1F2A44">'' || COALESCE(ProductFamily, ''Not set'') || ''</div></td>'' || ''<td style="background:#FFFFFF;border:1px solid #DDE3EA;border-top:3px solid #00AEEF;border-radius:6px;padding:8px 16px;min-width:140px"><div style="font-size:11px;color:#5F6B7A;letter-spacing:1px">TERM</div><div style="font-size:16px;font-weight:600;color:#1F2A44">'' || COALESCE(SEM_CAST_STRING(TermStart), ''?'') || '' to '' || COALESCE(SEM_CAST_STRING(TermEnd), ''?'') || ''</div></td>'' || ''</tr></table></td></tr></table>'''
+          useCustomLabel: true
+          label: Signer check
+          dataType: STRING
+          labelProperties:
+            isVisible: '0'
+            isVisibleValueInterpreter: LITERAL
+          authoringMode: force-browsing
+          componentProperties:
+            contentHeight: '180'
+    - _type: FormSection
+      _name: SignerNotice
+      label: ' '
+      layoutDirection: COLUMN
+      visibleValue: CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END <> 'OK'
+      visibleValueInterpreter: SEMQL
+      content:
+      - _type: MarkdownField
+        _name: SignerNoticeText
+        value: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '**Inactive signer.** The signer has left the dealership. Pick an active dealer contact before signature.' WHEN 'DUPLICATE' THEN '**Duplicate signer key.** The rep picked CPQ contact ' || COALESCE(SignerCpqContactId, '') || ', a duplicate of golden contact ' || COALESCE(Signer.CpqContactId, '') || '. Update CPQ to the surviving key.' ELSE '**No signer.** The signer could not be resolved to a golden dealer contact.' END
+        useCustomLabel: true
+        label: ' '
+        dataType: STRING
+        authoringMode: force-read-only
+    - _type: FormSection
+      _name: Sec1
+      label: Contract
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S1Row1
+        layoutDirection: ROW
+        content:
+        - _type: IdField
+          _name: ContractNumber
+          value: ContractNumber
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: ContractStatus
+          value: ContractStatus
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            textColor: CASE ContractStatus WHEN 'DRAFT' THEN '#546E7A' WHEN 'PENDING_SIGNATURE' THEN '#B26A00' WHEN 'ACTIVE' THEN '#2E7D32' END
+            textColorValueInterpreter: SEMQL
+          relativeWidth: 33
+        - _type: TextField
+          _name: ContractType
+          value: ContractType
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      - _type: FormContainer
+        _name: S1Row2
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: ProductFamily
+          value: ProductFamily
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+    - _type: FormSection
+      _name: Sec2
+      label: Dealer and signer
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S2Row1
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: DealerAccountName
+          value: DealerAccountName
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: CpqAccountId
+          value: CpqAccountId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: ReferenceField
+          _name: FDN_Signer
+          value: FDN_Signer
+          useCustomLabel: false
+          dataType: STRING
+          referencedEntity: Contact360.entities.Contact.Contact
+          relativeWidth: 33
+      - _type: FormContainer
+        _name: S2Row2
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: SignerCpqContactId
+          value: SignerCpqContactId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      documentation: The signer is the golden dealer contact, whatever duplicate key was picked in CPQ.
+      documentationInterpreter: LITERAL
+    - _type: FormSection
+      _name: Sec3
+      label: Term
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S3Row1
+        layoutDirection: ROW
+        content:
+        - _type: DateField
+          _name: TermStart
+          value: TermStart
+          useCustomLabel: false
+          dataType: DATE
+          relativeWidth: 33
+        - _type: DateField
+          _name: TermEnd
+          value: TermEnd
+          useCustomLabel: false
+          dataType: DATE
+          relativeWidth: 33

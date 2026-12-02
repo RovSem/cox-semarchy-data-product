@@ -1,0 +1,9 @@
+_package: Contact360.entities.Contract.validations
+_name: TermOrder
+_type: SemQLValidation
+entity: Contact360.entities.Contract.Contract
+label: Term end after term start
+description: The term end date must be on or after the term start date.
+validationScope: PRE_CONSO
+validationLabel: The term end date must be on or after the term start date.
+condition: TermStart IS NULL OR TermEnd IS NULL OR TermEnd >= TermStart

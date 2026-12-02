@@ -1,0 +1,25 @@
+_package: Contact360.model_priv_grants
+_name: AIAgentReader
+_type: DataProductPrivGrant
+roleName: AIAgentReader
+label: AI Agent (read-only)
+description: Governed read access for Cox AI tools through the data product's MCP server.
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: Contact360.entities.Contact.Contact
+  _name: Contact
+  checkoutAllowed: true
+  createAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ
+- _type: EntityPrivGrant
+  entity: Contact360.entities.Contract.Contract
+  _name: Contract
+  checkoutAllowed: true
+  createAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ

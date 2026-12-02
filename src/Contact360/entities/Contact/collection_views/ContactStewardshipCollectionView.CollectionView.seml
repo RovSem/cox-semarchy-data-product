@@ -1,0 +1,74 @@
+_package: Contact360.entities.Contact.collection_views
+_type: CollectionView
+_name: ContactStewardshipCollectionView
+entity: Contact360.entities.Contact.Contact
+default: false
+displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+gridAllowed: false
+listAllowed: false
+tableAllowed: true
+tableDisplayCardColumnLabel: Dealer contact
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: ReviewState
+  value: CASE WHEN SuggestedMergeID IS NOT NULL THEN 'Pending review' WHEN MastersCount > 1 AND ConfirmationStatus = 'PARTIALLY_CONFIRMED' THEN 'Suspect - confirm' WHEN MastersCount > 1 THEN 'Merged' ELSE 'Single source' END
+  useCustomLabel: true
+  label: Review state
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    cellBackgroundColor: CASE WHEN SuggestedMergeID IS NOT NULL THEN '#FFF1D6' WHEN MastersCount > 1 AND ConfirmationStatus = 'PARTIALLY_CONFIRMED' THEN '#FDE2E2' WHEN MastersCount > 1 THEN '#DDF3E6' ELSE '#E3F1FB' END
+    cellBackgroundColorValueInterpreter: SEMQL
+    textColor: CASE WHEN SuggestedMergeID IS NOT NULL THEN '#8A5300' WHEN MastersCount > 1 AND ConfirmationStatus = 'PARTIALLY_CONFIRMED' THEN '#B3261E' WHEN MastersCount > 1 THEN '#1B6E3C' ELSE '#0072CE' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: ConfidenceScore
+  value: ConfidenceScore
+  useCustomLabel: true
+  label: Confidence score
+  dataType: DECIMAL
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: MastersCount
+  value: MastersCount
+  useCustomLabel: true
+  label: Contributing sources
+  dataType: INTEGER
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: ConfirmationStatus
+  value: ConfirmationStatus
+  useCustomLabel: true
+  label: Confirmation status
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: SuggestedMergeID
+  value: SuggestedMergeID
+  useCustomLabel: true
+  label: Suggested merge
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: SuggestedMergeMastersCount
+  value: SuggestedMergeMastersCount
+  useCustomLabel: true
+  label: Sources in the suggestion
+  dataType: INTEGER
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: Record
+  value: COALESCE(FirstName, '') || ' ' || COALESCE(LastName, '')
+  useCustomLabel: true
+  label: Dealer contact
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
