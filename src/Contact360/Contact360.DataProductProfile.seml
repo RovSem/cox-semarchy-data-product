@@ -1,0 +1,7 @@
+_package: Contact360
+_type: DataProductProfile
+_name: Contact360
+label: Cox Automotive | Contact360
+description: Dealer contacts mastered across CPQ, Salesforce and Data 360, and the CPQ contracts that name a golden contact as signer.
+modelConfiguration:
+  type: POSTGRESQL

@@ -1,0 +1,372 @@
+_package: Contact360.applications
+_type: Application
+_name: Contact360
+label: Cox Automotive | Contact360
+description: Cox Automotive | Contact360 - dealer contacts mastered across CPQ, Salesforce and Data 360, and the CPQ contracts they sign.
+visibility: VISIBLE
+applicationTitle: Cox Automotive | Contact360
+avatarImageUrl: images://Contact360/avatar-v1.svg
+logoUrl: images://Contact360/logo-v1.svg
+coverImageUrl: images://Contact360/cover-v1.svg
+favIcon: images://Contact360/favicon-v1.svg
+sortStrategy: POSITION
+historyBrowsingEnabled: true
+historyBrowsingRequiredRole: ''
+defaultAction: Contact360.applications.Contact360.Root.GeneralActions.GlobalSearch
+documentationConfig:
+  documentation: Contact360 masters Cox Automotive dealer contacts from CPQ, Salesforce and Data 360. The same email merges automatically; every other candidate duplicate (email typo, same phone with the same name and dealer, short-form first names) waits for a data steward's decision, with full source lineage. Each CPQ contract resolves its signer to the golden contact and is flagged when the signer is inactive or a duplicate. Search here before creating a contact in Salesforce.
+  documentationConfigDiagrams:
+  - _type: DocumentationConfigDiagram
+    _name: Main
+    modelDiagram: Contact360.model_diagrams.MasterEntities
+globalSearchConfig:
+  displaySearchForDropdown: true
+  sortBusinessViewsAlphabetically: true
+  globalSearchBusinessViews:
+  - _type: GlobalSearchBoView
+    _name: Contacts
+    viewType: GD
+    businessView: Contact360.entities.Contact.business_views.ContactBusinessView
+    searchTypeConfig: Contact360.entities.Contact.business_views.ContactBusinessView.Contact.TextConfig
+    maxResults: 10
+    label: Dealer contacts
+  - _type: GlobalSearchBoView
+    _name: Contracts
+    viewType: GD
+    businessView: Contact360.entities.Contract.business_views.ContractBusinessView
+    searchTypeConfig: Contact360.entities.Contract.business_views.ContractBusinessView.Contract.TextConfig
+    maxResults: 10
+    label: Contracts
+navDrawer:
+- _type: FolderNavGroup
+  _name: GeneralActions
+  dividerVisible: true
+  labelVisible: false
+  linkedFolder: Contact360.applications.Contact360.Root.GeneralActions
+- _type: FolderNavGroup
+  _name: MasterData
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: Contact360.applications.Contact360.Root.MasterData
+- _type: FolderNavGroup
+  _name: Stewardship
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: Contact360.applications.Contact360.Root.Stewardship
+- _type: FolderNavGroup
+  _name: Administration
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: Contact360.applications.Contact360.Root.Administration
+rootFolder:
+  _type: FolderAction
+  _name: Root
+  label: Root folder
+  image: images://mdi/folder.svg
+  imageAlign: MIDDLE_CENTER
+  imageMode: FIT
+  appActions:
+  - _type: FolderAction
+    _name: GeneralActions
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    label: Quick access
+    appActions:
+    - _type: GlobalSearchAction
+      _name: GlobalSearch
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      description: 'Search before you create: find a dealer contact by name, email, phone or dealership.'
+      image: images://Contact360/nav-search-v1.svg
+      icon: images://Contact360/nav-search-v1.svg
+      iconColor: md:blue
+    - _type: MyTasksAction
+      _name: MyTasks
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      badgeVisible: true
+      description: My tasks
+      image: images://Contact360/nav-tasks-v1.svg
+      icon: images://Contact360/nav-tasks-v1.svg
+      iconColor: md:blue
+  - _type: FolderAction
+    _name: MasterData
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    label: Contact360
+    image: images://Contact360/nav-contacts-v1.svg
+    icon: images://Contact360/nav-contacts-v1.svg
+    iconColor: md:blue
+    appActions:
+    - _type: BrowseBusinessViewAction
+      _name: BrowseContact
+      businessView: Contact360.entities.Contact.business_views.ContactBusinessView
+      label: Dealer contacts
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      description: Browse Dealer contacts
+      image: images://Contact360/ent-contact-v1.svg
+      icon: images://Contact360/ent-contact-v1.svg
+      iconColor: md:blue
+    - _type: BrowseBusinessViewAction
+      _name: BrowseContract
+      businessView: Contact360.entities.Contract.business_views.ContractBusinessView
+      label: Contracts
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      description: Browse Contracts
+      image: images://Contact360/ent-contract-v1.svg
+      icon: images://Contact360/ent-contract-v1.svg
+      iconColor: md:blue
+    - _type: FolderAction
+      _name: SignerChecks
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      label: Contract signer checks
+      image: images://Contact360/nav-signer-v1.svg
+      icon: images://Contact360/nav-signer-v1.svg
+      iconColor: md:red
+      description: CPQ contracts to fix before signature.
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: ContractsAtRisk
+        businessView: Contact360.entities.Contract.business_views.ContractBusinessView
+        viewType: GD
+        label: Open contracts with a signer issue
+        businessViewLabelOverride: Open contracts with a signer issue
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Draft or pending signature, with an inactive, duplicate or unresolved signer.
+        image: images://Contact360/view-atrisk-v1.svg
+        icon: images://Contact360/view-atrisk-v1.svg
+        iconColor: md:red
+        appliedFilter: Contact360.entities.Contract.business_views.ContractBusinessView.Contract.SignerAtRisk
+      - _type: BrowseBusinessViewAction
+        _name: ContractsInactiveSigner
+        businessView: Contact360.entities.Contract.business_views.ContractBusinessView
+        viewType: GD
+        label: Inactive signer
+        businessViewLabelOverride: Inactive signer
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: The signer left the dealership.
+        image: images://Contact360/view-inactive-v1.svg
+        icon: images://Contact360/view-inactive-v1.svg
+        iconColor: md:red
+        appliedFilter: Contact360.entities.Contract.business_views.ContractBusinessView.Contract.SignerInactive
+      - _type: BrowseBusinessViewAction
+        _name: ContractsDuplicateSigner
+        businessView: Contact360.entities.Contract.business_views.ContractBusinessView
+        viewType: GD
+        label: Duplicate signer key
+        businessViewLabelOverride: Duplicate signer key
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: The rep picked a duplicate CPQ contact.
+        image: images://Contact360/view-duplicate-v1.svg
+        icon: images://Contact360/view-duplicate-v1.svg
+        iconColor: md:red
+        appliedFilter: Contact360.entities.Contract.business_views.ContractBusinessView.Contract.SignerDuplicate
+      - _type: BrowseBusinessViewAction
+        _name: ContractsPending
+        businessView: Contact360.entities.Contract.business_views.ContractBusinessView
+        viewType: GD
+        label: Pending signature
+        businessViewLabelOverride: Pending signature
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Waiting for the dealer's signer.
+        image: images://Contact360/view-pending-v1.svg
+        icon: images://Contact360/view-pending-v1.svg
+        iconColor: md:red
+        appliedFilter: Contact360.entities.Contract.business_views.ContractBusinessView.Contract.PendingSignature
+    - _type: FolderAction
+      _name: ContactQuality
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      label: Dealer contact quality
+      image: images://Contact360/nav-quality-v1.svg
+      icon: images://Contact360/nav-quality-v1.svg
+      iconColor: md:blue
+      description: Dealer contacts to watch.
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: ContactsInactive
+        businessView: Contact360.entities.Contact.business_views.ContactBusinessView
+        viewType: GD
+        label: Inactive dealer contacts
+        businessViewLabelOverride: Inactive dealer contacts
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Left the dealership according to at least one source.
+        image: images://Contact360/view-inactive-v1.svg
+        icon: images://Contact360/view-inactive-v1.svg
+        iconColor: md:blue
+        appliedFilter: Contact360.entities.Contact.business_views.ContactBusinessView.Contact.Inactive
+      - _type: BrowseBusinessViewAction
+        _name: ContactsNotInSfdc
+        businessView: Contact360.entities.Contact.business_views.ContactBusinessView
+        viewType: GD
+        label: Not yet in Salesforce
+        businessViewLabelOverride: Not yet in Salesforce
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Known to CPQ or Data 360 only.
+        image: images://Contact360/view-nosfdc-v1.svg
+        icon: images://Contact360/view-nosfdc-v1.svg
+        iconColor: md:blue
+        appliedFilter: Contact360.entities.Contact.business_views.ContactBusinessView.Contact.NotInSalesforce
+      - _type: BrowseBusinessViewAction
+        _name: ContactsNoEmail
+        businessView: Contact360.entities.Contact.business_views.ContactBusinessView
+        viewType: GD
+        label: No email
+        businessViewLabelOverride: No email
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Matched on phone, name and dealer only.
+        image: images://Contact360/view-noemail-v1.svg
+        icon: images://Contact360/view-noemail-v1.svg
+        iconColor: md:blue
+        appliedFilter: Contact360.entities.Contact.business_views.ContactBusinessView.Contact.NoEmail
+  - _type: FolderAction
+    _name: Stewardship
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    label: Steward review
+    image: images://Contact360/nav-steward-v1.svg
+    icon: images://Contact360/nav-steward-v1.svg
+    iconColor: md:deep-orange
+    description: Approve or reject suggested matches, confirm merges and fix records in error.
+    appActions:
+    - _type: FolderAction
+      _name: Errors
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      label: Records in error
+      image: images://Contact360/nav-errors-v1.svg
+      icon: images://Contact360/nav-errors-v1.svg
+      iconColor: md:red
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: ErrContact
+        businessView: Contact360.entities.Contact.business_views.ContactBusinessView
+        viewType: SDWE
+        label: Dealer contacts in error
+        businessViewLabelOverride: Dealer contacts in error
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Dealer contacts rejected by a validation rule before consolidation (source records).
+        image: images://Contact360/ent-contact-v1.svg
+        icon: images://Contact360/ent-contact-v1.svg
+        iconColor: md:red
+      - _type: BrowseBusinessViewAction
+        _name: ErrContract
+        businessView: Contact360.entities.Contract.business_views.ContractBusinessView
+        viewType: SAWE
+        label: Contracts in error
+        businessViewLabelOverride: Contracts in error
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Contracts rejected by a validation rule when they were authored.
+        image: images://Contact360/ent-contract-v1.svg
+        icon: images://Contact360/ent-contract-v1.svg
+        iconColor: md:red
+    - _type: FolderAction
+      _name: MatchingReview
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      label: Match & merge review
+      image: images://Contact360/nav-matching-v1.svg
+      icon: images://Contact360/nav-matching-v1.svg
+      iconColor: md:deep-orange
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: SuggestedContact
+        businessView: Contact360.entities.Contact.business_views.ContactMatchingReviewBusinessView
+        viewType: GD
+        appliedFilter: Contact360.entities.Contact.business_views.ContactMatchingReviewBusinessView.Contact.SuggestedMerges
+        label: Dealer contacts — suggestions
+        businessViewLabelOverride: Dealer contacts — suggestions to validate
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Dealer contacts the application suggests bringing together as the same record, waiting for someone to confirm.
+        image: images://mdi/lightbulb-on.svg
+        icon: images://mdi/lightbulb-on.svg
+        iconColor: md:deep-orange
+      - _type: BrowseBusinessViewAction
+        _name: SuspectContact
+        businessView: Contact360.entities.Contact.business_views.ContactMatchingReviewBusinessView
+        viewType: GD
+        appliedFilter: Contact360.entities.Contact.business_views.ContactMatchingReviewBusinessView.Contact.SuspectDuplicates
+        label: Dealer contacts — suspect duplicates
+        businessViewLabelOverride: Dealer contacts — suspect duplicates
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        description: Dealer contacts that were brought together automatically but with a lower certainty, worth a review.
+        image: images://mdi/account-question.svg
+        icon: images://mdi/account-question.svg
+        iconColor: md:deep-orange
+  - _type: FolderAction
+    _name: Administration
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    label: Administration
+    image: images://Contact360/nav-admin-v1.svg
+    icon: images://Contact360/nav-admin-v1.svg
+    description: Administrative tasks
+    appActions:
+    - _type: OpenDocumentationAction
+      _name: OpenModelDoc
+      iconColor: md:grey
+      label: Model documentation
+    - _type: BrowseEntitiesFolderAction
+      _name: Entities
+      lineageEnabled: true
+    - _type: FolderAction
+      _name: ImportData
+      icon: images://Contact360/nav-import-v1.svg
+      image: images://Contact360/nav-import-v1.svg
+      iconColor: md:grey
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      label: Data import
+      appActions:
+      - _type: ImportDataAppAction
+        _name: ImportContact
+        label: Import dealer contacts
+        image: images://default/folder-item-import.png
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        icon: images://Contact360/ent-contact-v1.svg
+        importAction: Contact360.entities.Contact.action_sets.ContactActionSet.Import
+      - _type: ImportDataAppAction
+        _name: ImportContract
+        label: Import CPQ contracts
+        image: images://default/folder-item-import.png
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        icon: images://Contact360/ent-contract-v1.svg
+        importAction: Contact360.entities.Contract.action_sets.ContractActionSet.Import
+primaryColor: md:blue 700
+secondaryColor: md:light-blue 500
+errorColor: md:red 800
+titleBarDefaultColor: 'css: #0B2341'
+titleBarDefaultContrastColor: 'css: #FFFFFF'
+titleBarAuthoringColor: 'css: #0072CE'
+titleBarAuthoringContrastColor: 'css: #FFFFFF'
+titleBarErrorColor: 'css: #C62828'
+titleBarErrorContrastColor: 'css: #FFFFFF'

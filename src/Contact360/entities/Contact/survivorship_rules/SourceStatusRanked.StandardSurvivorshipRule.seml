@@ -1,0 +1,14 @@
+_package: Contact360.entities.Contact.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: SourceStatusRanked
+entity: Contact360.entities.Contact.Contact
+label: Status text follows the status
+description: Keeps the source text that explains the golden status.
+documentation: Keeps the source text that explains the golden status.
+defaultRule: false
+consolidationStrategy: CUSTOM_RANKING
+consolidationSkipNulls: true
+overrideStrategy: UNTIL_NEXT_USER_CHANGE
+attributes:
+- attributeName: SourceStatus
+consolidationOrderByExpression: CASE WHEN ContactStatus = 'INACTIVE' THEN 0 ELSE 1 END

@@ -1,0 +1,135 @@
+_package: Contact360.entities.Contract.forms
+_type: Form
+_name: ContractForm
+entity: Contact360.entities.Contract.Contract
+default: true
+formTabs:
+- _type: FormTab
+  _name: Contract
+  label: Contract
+  documentationInterpreter: LITERAL
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://Contact360/ent-contract-v1.svg
+  labelWidth: '150'
+  content:
+  - _type: FormContainer
+    _name: Main
+    layoutDirection: COLUMN
+    content:
+    - _type: FormSection
+      _name: SignerNotice
+      label: ' '
+      layoutDirection: COLUMN
+      visibleValue: CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END <> 'OK'
+      visibleValueInterpreter: SEMQL
+      content:
+      - _type: MarkdownField
+        _name: SignerNoticeText
+        value: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '**Inactive signer.** The signer has left the dealership. Pick an active dealer contact before signature.' WHEN 'DUPLICATE' THEN '**Duplicate signer key.** The rep picked CPQ contact ' || COALESCE(SignerCpqContactId, '') || ', a duplicate of golden contact ' || COALESCE(Signer.CpqContactId, '') || '. Update CPQ to the surviving key.' ELSE '**No signer.** The signer could not be resolved to a golden dealer contact.' END
+        useCustomLabel: true
+        label: ' '
+        dataType: STRING
+        authoringMode: force-read-only
+    - _type: FormSection
+      _name: Sec1
+      label: Contract
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S1Row1
+        layoutDirection: ROW
+        content:
+        - _type: IdField
+          _name: ContractNumber
+          value: ContractNumber
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: ContractStatus
+          value: ContractStatus
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            textColor: CASE ContractStatus WHEN 'DRAFT' THEN '#546E7A' WHEN 'PENDING_SIGNATURE' THEN '#B26A00' WHEN 'ACTIVE' THEN '#2E7D32' END
+            textColorValueInterpreter: SEMQL
+          relativeWidth: 33
+        - _type: TextField
+          _name: ContractType
+          value: ContractType
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      - _type: FormContainer
+        _name: S1Row2
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: ProductFamily
+          value: ProductFamily
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+    - _type: FormSection
+      _name: Sec2
+      label: Dealer and signer
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S2Row1
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: DealerAccountName
+          value: DealerAccountName
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: TextField
+          _name: CpqAccountId
+          value: CpqAccountId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+        - _type: ReferenceField
+          _name: FDN_Signer
+          value: FDN_Signer
+          useCustomLabel: false
+          dataType: STRING
+          referencedEntity: Contact360.entities.Contact.Contact
+          relativeWidth: 33
+      - _type: FormContainer
+        _name: S2Row2
+        layoutDirection: ROW
+        content:
+        - _type: TextField
+          _name: SignerCpqContactId
+          value: SignerCpqContactId
+          useCustomLabel: false
+          dataType: STRING
+          relativeWidth: 33
+      documentation: The signer is the golden dealer contact, whatever duplicate key was picked in CPQ.
+      documentationInterpreter: LITERAL
+    - _type: FormSection
+      _name: Sec3
+      label: Term
+      layoutDirection: COLUMN
+      content:
+      - _type: FormContainer
+        _name: S3Row1
+        layoutDirection: ROW
+        content:
+        - _type: DateField
+          _name: TermStart
+          value: TermStart
+          useCustomLabel: false
+          dataType: DATE
+          relativeWidth: 33
+        - _type: DateField
+          _name: TermEnd
+          value: TermEnd
+          useCustomLabel: false
+          dataType: DATE
+          relativeWidth: 33

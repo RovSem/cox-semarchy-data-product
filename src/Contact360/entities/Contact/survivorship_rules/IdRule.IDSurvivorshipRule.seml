@@ -1,0 +1,16 @@
+_package: Contact360.entities.Contact.survivorship_rules
+_type: IDSurvivorshipRule
+_name: IdRule
+entity: Contact360.entities.Contact.Contact
+label: Identity
+description: The golden identity follows the preferred source ranking.
+documentation: The golden identity follows the preferred source ranking.
+consolidationStrategy: PREFERRED_PUBLISHER
+consolidationSkipNulls: false
+publisherRankings:
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.SALESFORCE
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.CPQ
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.DATA360

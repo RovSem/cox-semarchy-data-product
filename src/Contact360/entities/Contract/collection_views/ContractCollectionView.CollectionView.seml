@@ -1,0 +1,111 @@
+_package: Contact360.entities.Contract.collection_views
+_type: CollectionView
+_name: ContractCollectionView
+entity: Contact360.entities.Contract.Contract
+default: true
+displayCard: Contact360.entities.Contract.display_cards.ContractDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 2
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+listShowDivider: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Contract
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: ReferenceColumn
+  _name: Signer
+  value: FDN_Signer
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  referencedEntity: Contact360.entities.Contact.Contact
+  componentProperties:
+    textColor: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '#C62828' WHEN 'NO_SIGNER' THEN '#C62828' WHEN 'DUPLICATE' THEN '#B26A00' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: DealerAccountName
+  value: DealerAccountName
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '#C62828' WHEN 'NO_SIGNER' THEN '#C62828' WHEN 'DUPLICATE' THEN '#B26A00' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: CpqAccountId
+  value: CpqAccountId
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '#C62828' WHEN 'NO_SIGNER' THEN '#C62828' WHEN 'DUPLICATE' THEN '#B26A00' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: ProductFamily
+  value: ProductFamily
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '#C62828' WHEN 'NO_SIGNER' THEN '#C62828' WHEN 'DUPLICATE' THEN '#B26A00' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: ContractType
+  value: ContractType
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '#C62828' WHEN 'NO_SIGNER' THEN '#C62828' WHEN 'DUPLICATE' THEN '#B26A00' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: ContractStatus
+  value: ContractStatus
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE ContractStatus WHEN 'DRAFT' THEN '#546E7A' WHEN 'PENDING_SIGNATURE' THEN '#B26A00' WHEN 'ACTIVE' THEN '#2E7D32' END
+    textColorValueInterpreter: SEMQL
+- _type: DateColumn
+  _name: TermStart
+  value: TermStart
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '#C62828' WHEN 'NO_SIGNER' THEN '#C62828' WHEN 'DUPLICATE' THEN '#B26A00' END
+    textColorValueInterpreter: SEMQL
+- _type: DateColumn
+  _name: TermEnd
+  value: TermEnd
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '#C62828' WHEN 'NO_SIGNER' THEN '#C62828' WHEN 'DUPLICATE' THEN '#B26A00' END
+    textColorValueInterpreter: SEMQL
+- _type: TextColumn
+  _name: SignerCpqContactId
+  value: SignerCpqContactId
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: false
+  componentProperties:
+    textColor: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'INACTIVE' THEN '#C62828' WHEN 'NO_SIGNER' THEN '#C62828' WHEN 'DUPLICATE' THEN '#B26A00' END
+    textColorValueInterpreter: SEMQL

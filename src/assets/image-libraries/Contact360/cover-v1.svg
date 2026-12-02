@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <rect width="1200" height="400" fill="#0B2341"/>
+  <rect y="372" width="1200" height="28" fill="#0072CE"/>
+  <rect y="364" width="1200" height="8" fill="#00AEEF"/>
+  <circle cx="1040" cy="170" r="190" fill="#0072CE" opacity="0.35"/>
+  <circle cx="1100" cy="120" r="110" fill="#00AEEF" opacity="0.25"/>
+  <text x="80" y="170" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="600" fill="#BFD9F2">Cox Automotive</text>
+  <text x="80" y="250" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="86" font-weight="800" fill="#ffffff">Contact<tspan fill="#00AEEF">360</tspan></text>
+  <text x="80" y="305" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#BFD9F2">One golden dealer contact across CPQ, Salesforce and Data 360</text>
+</svg>

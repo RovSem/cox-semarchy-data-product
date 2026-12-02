@@ -1,0 +1,27 @@
+_package: Contact360.entities.Contact.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: DefaultRule
+entity: Contact360.entities.Contact.Contact
+label: Default value selection
+description: Salesforce wins, then CPQ, then Data 360.
+documentation: Salesforce wins, then CPQ, then Data 360.
+defaultRule: true
+consolidationStrategy: PREFERRED_PUBLISHER
+consolidationSkipNulls: false
+overrideStrategy: UNTIL_NEXT_USER_CHANGE
+attributes:
+- attributeName: FirstName
+- attributeName: LastName
+- attributeName: FirstNameStd
+- attributeName: LastNameStd
+- attributeName: Email
+- attributeName: EmailNorm
+- attributeName: DealerAccountName
+- attributeName: DealerAccountNorm
+publisherRankings:
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.SALESFORCE
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.CPQ
+- _type: ConsoPublisherRanking
+  publisher: Contact360.publishers.DATA360

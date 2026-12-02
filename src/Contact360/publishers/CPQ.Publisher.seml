@@ -1,0 +1,6 @@
+_package: Contact360.publishers
+_name: CPQ
+_type: Publisher
+label: CPQ
+active: true
+code: CPQ

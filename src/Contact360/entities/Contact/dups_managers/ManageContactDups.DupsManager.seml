@@ -1,0 +1,17 @@
+_package: Contact360.entities.Contact.dups_managers
+_type: DupsManager
+_name: ManageContactDups
+label: Manage Contact duplicates
+description: Duplicate management space for Contact.
+entity: Contact360.entities.Contact.Contact
+enableMasterValuePicking: true
+displayCard: Contact360.entities.Contact.display_cards.ContactDisplayCard
+formTab: Contact360.entities.Contact.forms.ContactForm.Contact
+tableViewCollection: Contact360.entities.Contact.collection_views.ContactCollectionView
+collectionView: Contact360.entities.Contact.collection_views.ContactCollectionView
+checkoutCustomSortEnabled: false
+checkoutUserDefinedSortEnabled: true
+checkoutDefaultDisplayType: TABLE
+checkoutDisplayGridAllowed: false
+checkoutDisplayListAllowed: true
+checkoutDisplayTableAllowed: true

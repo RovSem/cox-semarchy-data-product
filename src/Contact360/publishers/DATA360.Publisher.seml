@@ -1,0 +1,6 @@
+_package: Contact360.publishers
+_name: DATA360
+_type: Publisher
+label: Data 360
+active: true
+code: DATA360

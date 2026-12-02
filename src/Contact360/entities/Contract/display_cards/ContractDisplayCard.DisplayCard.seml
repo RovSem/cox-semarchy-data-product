@@ -1,0 +1,19 @@
+_package: Contact360.entities.Contract.display_cards
+_type: DisplayCard
+_name: ContractDisplayCard
+entity: Contact360.entities.Contract.Contract
+default: true
+primaryTextExpression: ContractNumber || COALESCE(' - ' || DealerAccountName, '')
+avatarImageValue: CASE CASE WHEN Signer.ContactID IS NULL THEN 'NO_SIGNER' WHEN Signer.ContactStatus = 'INACTIVE' THEN 'INACTIVE' WHEN Signer.CpqContactId IS NOT NULL AND SignerCpqContactId IS NOT NULL AND SignerCpqContactId <> Signer.CpqContactId THEN 'DUPLICATE' ELSE 'OK' END WHEN 'OK' THEN 'images://Contact360/ent-contract-ok-v1.svg' WHEN 'DUPLICATE' THEN 'images://Contact360/ent-contract-amber-v1.svg' ELSE 'images://Contact360/ent-contract-red-v1.svg' END
+primaryImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL
+avatarImageValueInterpreter: SEMQL
+primaryImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+secondaryTextExpression: COALESCE(ProductFamily, '') || COALESCE(' (' || ContractType || ')', '')
+supportingTextExpression: '''Signer: '' || COALESCE(Signer.FirstName || '' '' || Signer.LastName, ''not resolved'')'

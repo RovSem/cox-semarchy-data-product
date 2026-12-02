@@ -1,0 +1,6 @@
+_package: Contact360.publishers
+_name: SALESFORCE
+_type: Publisher
+label: Salesforce
+active: true
+code: SALESFORCE
