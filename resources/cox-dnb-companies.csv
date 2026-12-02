@@ -1,0 +1,8 @@
+source_system,duns_number,business_name,trade_style,address_line1,city,state,zip,phone,sic_code,employee_range,parent_duns
+DNB,078412236,Brightwater Motors LLC,Brightwater Motors,4410 Morse Rd,Columbus,OH,43230,614-555-0110,5511,100-249,
+DNB,081955402,Summit Ridge Automotive Holdings Inc,,1800 S Colorado Blvd,Denver,CO,80222,303-555-0140,6719,1000+,
+DNB,081955519,Summit Ridge Auto Group LLC,Summit Ridge Auto,9200 E Arapahoe Rd,Denver,CO,80231,303-555-0141,5511,250-499,081955402
+DNB,064207781,Palmetto Motor Company,Palmetto Motor Co,2250 Savannah Hwy,Charleston,SC,29414,843-555-0160,5511,50-99,
+DNB,092318845,Cascade Valley Automotive Inc,Cascade Valley Autos,6000 N Division St,Spokane,WA,99208,509-555-0170,5511,100-249,
+DNB,055691320,Redstone Auto Plaza LLC,,4800 University Dr NW,Huntsville,AL,35816,256-555-0100,5511,100-249,
+DNB,047736218,Harborview Motors Inc,Harborview Motors,3100 S 38th St,Tacoma,WA,98409,253-555-0130,5511,50-99,

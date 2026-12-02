@@ -1,0 +1,8 @@
+contract_number,cpq_account_id,account_name,signer_cpq_contact_id,product_family,contract_type,term_start,term_end,status
+CQ-2026-08812,CPQ-A-2201,Brightwater Motors,CPQ-C-104940,Digital Retailing Suite,Renewal,2027-01-01,2028-12-31,Pending Signature
+CQ-2026-08813,CPQ-A-2214,Summit Ridge Auto Group,CPQ-C-104907,Inventory Management,New,2026-12-01,2028-11-30,Active
+CQ-2026-08814,CPQ-A-2230,Palmetto Motor Co,CPQ-C-104915,Dealer Website,Renewal,2026-11-15,2027-11-14,Active
+CQ-2026-08815,CPQ-A-2245,Redstone Auto Plaza,CPQ-C-104921,Service Scheduling,New,2026-12-15,2027-12-14,Draft
+CQ-2026-08816,CPQ-A-2252,Cascade Valley Autos,CPQ-C-104933,Digital Retailing Suite,New,2026-10-01,2028-09-30,Active
+CQ-2026-08817,CPQ-A-2201,Brightwater Motors,CPQ-C-104981,Dealer Website,Add-on,2026-12-01,2027-11-30,Draft
+CQ-2026-08818,CPQ-A-2263,Harborview Motors,CPQ-C-104975,Inventory Management,Renewal,2027-02-01,2029-01-31,Pending Signature

@@ -1,0 +1,12 @@
+source_system,sfdc_contact_id,first_name,last_name,email,phone,mobile,title,sfdc_account_id,account_name,mailing_city,mailing_state,status,last_modified
+SALESFORCE,0035e00001QxA1aAAF,Dana,Whitfield,DANA.WHITFIELD@Brightwater-Motors.com,(614) 555-0118,,General Manager,0015e00000Lk7P2AAJ,Brightwater Motors LLC,Columbus,OH,Active,2026-11-18
+SALESFORCE,0035e00001QxA2bAAF,Robert,Kessler,robert.kessler@summitridgeauto.com,(303) 555-0142,,Controller,0015e00000Lk7Q9AAJ,Summit Ridge Auto Group,Denver,CO,Active,2026-11-05
+SALESFORCE,0035e00001QxA3cAAF,Maria,Gonzalez,MGonzalez@palmettomotorco.com,(843) 555-0167,,Director of Sales,0015e00000Lk7R4AAJ,Palmetto Motor Company,Charleston,SC,Active,2026-10-30
+SALESFORCE,0035e00001QxA4dAAF,Kevin,O'Brien,kobrien@cascadevalleyauto.com,(509) 555-0175,,Fixed Operations Director,0015e00000Lk7S1AAJ,Cascade Valley Autos,Spokane,WA,Active,2026-09-17
+SALESFORCE,0035e00001QxA5eAAF,Tasha,Morrison,tmorrison@brightwater-motors.com,(614) 555-0124,,Finance Manager,0015e00000Lk7P2AAJ,Brightwater Motors LLC,Columbus,OH,Inactive - Left Company,2026-11-12
+SALESFORCE,0035e00001QxA6fAAF,Luis,Ortega,luis.ortega@summitridgeauto.com,303-555-0188,,Used Vehicle Manager,0015e00000Lk7Q9AAJ,Summit Ridge Auto Group,Denver,CO,Active,2026-11-01
+SALESFORCE,0035e00001QxA7gAAF,James,Carter,james.carter.jr@redstoneautoplaza.com,(256) 555-0100,(256) 555-0177,Internet Sales Director,0015e00000Lk7T8AAJ,Redstone Auto Plaza,Huntsville,AL,Active,2026-10-22
+SALESFORCE,0035e00001QxA8hAAF,Priya,Raman,priya.raman@harborviewmotors.com,(253) 555-0150,,Marketing Manager,0015e00000Lk7U3AAJ,Harborview Motors,Tacoma,WA,Active,2026-11-15
+SALESFORCE,0035e00001QxA9iAAF,Emily,Chen,emily.chen@palmettomotorco.com,(843) 555-0102,,Service Manager,0015e00000Lk7R4AAJ,Palmetto Motor Company,Charleston,SC,Active,2026-11-21
+SALESFORCE,0035e00001QxB0jAAF,Mike,Dunlap,mdunlap@summitridgeauto.com,(303) 555-0155,,F&I Director,0015e00000Lk7Q9AAJ,Summit Ridge Auto Group,Denver,CO,Active,2026-11-23
+SALESFORCE,0035e00001QxB1kAAF,Maria,Gonzalez,maria.gonzalez@redstoneautoplaza.com,(256) 555-0193,,Internet Sales Manager,0015e00000Lk7T8AAJ,Redstone Auto Plaza,Huntsville,AL,Active,2026-09-03

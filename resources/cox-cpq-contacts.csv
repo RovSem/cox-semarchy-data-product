@@ -1,0 +1,11 @@
+source_system,cpq_contact_id,first_name,last_name,email,phone,title,cpq_account_id,account_name,city,state,status,last_modified
+CPQ,CPQ-C-104882,Dana,Whitfield,dana.whitfield@brightwater-motors.com,614-555-0118,General Manager,CPQ-A-2201,Brightwater Motors,Columbus,OH,Active,2026-10-14
+CPQ,CPQ-C-104907,Bob,Kessler,bkessler@summitridgeauto.com,303.555.0142,Controller,CPQ-A-2214,Summit Ridge Auto Group,Denver,CO,Active,2026-09-30
+CPQ,CPQ-C-104915,Maria,Gonzalez,mgonzalez@palmettomotorco.com,843-555-0167,Sales Director,CPQ-A-2230,Palmetto Motor Co,Charleston,SC,Active,2026-11-02
+CPQ,CPQ-C-104921,Maria,Gonzalez,maria.gonzalez@redstoneautoplaza.com,256-555-0193,Internet Sales Manager,CPQ-A-2245,Redstone Auto Plaza,Huntsville,AL,Active,2026-08-21
+CPQ,CPQ-C-104933,Kevin,OBrien,kobrien@cascadevalleyautos.com,509-555-0175,Fixed Ops Director,CPQ-A-2252,Cascade Valley Autos,Spokane,WA,Active,2026-10-02
+CPQ,CPQ-C-104940,Tasha,Morrison,tmorrison@brightwater-motors.com,614-555-0124,Finance Manager,CPQ-A-2201,Brightwater Motors,Columbus,OH,Active,2026-06-11
+CPQ,CPQ-C-104952,Luis,Ortega,luis.ortega@summitridgeauto.com,3035550188,Used Car Manager,CPQ-A-2214,Summit Ridge Auto Group,Denver,CO,Active,2026-10-28
+CPQ,CPQ-C-104968,James,Carter,jcarter@redstoneautoplaza.com,256-555-0100,Dealer Principal,CPQ-A-2245,Redstone Auto Plaza,Huntsville,AL,Active,2026-07-19
+CPQ,CPQ-C-104975,Grant,Holloway,grant.holloway@harborviewmotors.com,253-555-0131,General Sales Manager,CPQ-A-2263,Harborview Motors,Tacoma,WA,Active,2026-11-09
+CPQ,CPQ-C-104981,Dana,Whitfield,dwhitfield@brightwater-motors.com,614-555-0118,GM,CPQ-A-2201,Brightwater Motors,Columbus,OH,Active,2026-11-20
