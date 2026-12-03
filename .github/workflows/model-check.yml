@@ -1,0 +1,57 @@
+name: model-check
+
+# Runs on every pull request and every push to main.
+# The model under src/Contact360 is 100% generated from src/generator, so a change is only valid if:
+#   1. re-running the generator reproduces exactly what is committed (no hand edits, nothing forgotten), and
+#   2. every .seml model file parses.
+# The Semarchy build itself (sem-design data-product build) needs the CLI and tenant credentials,
+# so it runs where the agent deploys from, not here.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  model-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install generator dependencies
+        run: pip install pyyaml
+
+      - name: Regenerate the model from the generator
+        run: python3 src/generator/generate-Contact360.py
+
+      - name: Committed model matches the generator
+        run: |
+          if [ -n "$(git status --porcelain -- src)" ]; then
+            echo "::error::The committed model differs from what the generator produces. Re-run the generator and commit the result."
+            git status --short -- src
+            git --no-pager diff --stat -- src
+            exit 1
+          fi
+          echo "Model matches the generator."
+
+      - name: Every model file parses
+        run: |
+          python3 - <<'EOF'
+          import glob, sys, yaml
+          files = glob.glob("src/Contact360/**/*.seml", recursive=True)
+          bad = []
+          for f in files:
+              try:
+                  yaml.safe_load(open(f, encoding="utf-8"))
+              except Exception as e:
+                  bad.append(f"{f}: {e}")
+          for b in bad:
+              print(f"::error::{b}")
+          print(f"{len(files)} model files checked, {len(bad)} failed.")
+          sys.exit(1 if bad or not files else 0)
+          EOF
