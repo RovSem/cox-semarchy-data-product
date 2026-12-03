@@ -13,6 +13,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  PYTHONDONTWRITEBYTECODE: "1"   # no __pycache__ files, so only real model changes count
+
 jobs:
   model-check:
     runs-on: ubuntu-latest
