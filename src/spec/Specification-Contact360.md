@@ -43,12 +43,13 @@ Tags: **Confirmed** = stated in the requirements pack or the build brief · **AI
 | 3.2 | Match on email first, case-insensitively | Confirmed (§4) | `EmailNorm` = lower-cased, trimmed email; rule `SameEmail` |
 | 3.3 | Same email merges automatically (score 95, above the exclusive threshold of 90). The rule and the score are recorded in the lineage | Confirmed at gate (Q2) | `SameEmail`, score 95 |
 | 3.4 | Where emails differ: phone (any format) together with name and dealer account | Confirmed (§4) | `PhoneNorm` (10 digits from any format, leading 1 dropped), `DealerAccountNorm` (LLC, Co, Group… removed) |
-| 3.5 | Same phone, name and dealer is suggested for steward review (score 80), never merged automatically | Confirmed at gate (Q3) | `SamePhoneNameDealer`, score 80 |
+| 3.5 | Same phone, name and dealer is suggested for steward review (score 80), never merged automatically, except for the CPQ re-creation case in 3.11 | Confirmed at gate (Q3), narrowed by 3.11 | `SamePhoneNameDealer`, score 80 |
 | 3.6 | Short forms (Bob / Robert) and small email typos are likely the same person, but a person confirms before they merge | Confirmed (§4) | Short forms resolved in `FirstNameStd`; `SimilarEmailSameName` (email similarity ≥ 90 %, same last name and dealer, score 85). Both below the threshold, so they become suggestions |
 | 3.7 | Short-form list: about 40 common US first names (Bob, Bill, Mike, Jim, Liz…), held in the generator | Confirmed at gate (Q4) | `NICKNAMES` in the generator → `FirstNameStd` enricher |
 | 3.8 | Same name at different dealerships never merges automatically | Confirmed (§4) | Every non-email rule requires the same or a very similar dealer; no rule is name-only |
 | 3.9 | Family members at one dealership sharing its main line (Sr. / Jr.) never merge automatically | Confirmed (§4) | Phone-based matching is review-only (3.5); the steward rejects the suggestion |
 | 3.10 | Scale: contacts per source and daily creation volume | Open (§4) — kept open, accepted to proceed (O1) | No effect on the model; every rule has binning, so matching stays sized for volume |
+| 3.11 | A CPQ re-creation merges automatically: two **CPQ** records with the same first and last name (exact, no short forms), the same CPQ dealer account, the same phone and the same role (abbreviations resolved: GM = General Manager). The rule is recorded in the lineage. Different roles (Sr. / Jr.), short forms (Bob / Robert) and email typos stay in review | Confirmed (data steward, issue #2) | `CpqRecreation`, score 95. CPQ-only, exact first name, `CpqAccountId` equal, `PhoneNorm` equal, role compared in the rule with `ROLE_ABBREVIATIONS` from the generator. No new attribute, so the upgrade adds no column and reloads nothing |
 
 ## 4. Contact — golden record
 
@@ -117,9 +118,10 @@ Reference: Contract → Contact (*Signer* / *Signed contracts*). LOVs: Contact s
 
 ## 11. Sample data walk-through (synthetic, `resources/`)
 
-28 contact source records (10 CPQ, 11 Salesforce, 7 Data 360) and 7 contracts. Expected after load: **16 golden contacts and 4 suggested merges**:
+28 contact source records (10 CPQ, 11 Salesforce, 7 Data 360) and 7 contracts. Expected after load: **15 golden contacts and 3 suggested merges**:
 - Auto-merged on email: Dana Whitfield (3 sources), Bob Kessler (CPQ + Data 360), Robert Kessler (Salesforce + Data 360), Maria Gonzalez at Palmetto (3), Maria Gonzalez at Redstone (2), Tasha Morrison (2, **inactive**: Salesforce says *Left Company*), Luis Ortega (3), Grant Holloway (2), Priya Raman (2).
-- To approve: Dana Whitfield's CPQ re-creation `CPQ-C-104981` (same phone, name and dealer); Bob ↔ Robert Kessler (short form + same phone); Kevin OBrien ↔ O'Brien (email domain typo).
+- Auto-merged as a CPQ re-creation (`CpqRecreation`): Dana Whitfield's `CPQ-C-104981` joins her golden contact (same name, CPQ dealer account `CPQ-A-2201`, phone, and role GM = General Manager). `CPQ-C-104882` survives as the CPQ key.
+- To approve: Bob ↔ Robert Kessler (short form + same phone); Kevin OBrien ↔ O'Brien (email domain typo).
 - To reject: James Carter (CPQ) ↔ James Carter Jr. (Salesforce): same name and the dealership's line, different people.
 - Never suggested: the two Maria Gonzalez at different dealerships.
 - After the steward's decisions: 13 golden contacts. Contract `CQ-2026-08812` (pending signature) is flagged **inactive signer**. `CQ-2026-08817` is flagged **duplicate signer key** once Dana's duplicate is merged.
@@ -139,3 +141,4 @@ Reference: Contract → Contact (*Signer* / *Signed contracts*). LOVs: Contact s
 | 2026-12-02 | O1–O5 | O1 volume, O2 Salesforce search call (reps use the app for now), O3 CI/CD and O4 Snowflake publishing kept open and accepted to proceed; O5 write-back and rollback confirmed out of Phase 1 |
 | 2026-12-02 | Deploy | Device-flow login. Roles `DealerSalesRep` and `AIAgentReader` created (`DataSteward` already existed, unchanged). Image library `Contact360` imported. New data location `Contact360` on `datasource19`: `DL_READY`, deployed 22:20:10 UTC. The `/dpc` deployment URL returned 404 on this tenant (nothing written); the deploy went through the CLI default route. App: https://semarchy-presales-sandbox.eu.semarchy.net/dm/mdm-app/Contact360/Contact360 |
 | 2026-12-02 | Sample data | `src/data/load-sample-data.py` loaded resources/*.csv (load 10349, batch 4761 DONE): 28 contact source records → 16 golden contacts, 0 errors; 7 contracts, 0 errors. 8 golden contacts carry a suggested merge = the 4 expected pairs (Dana Whitfield 1↔2, Kessler 3↔4, O'Brien 7↔8, Carter 11↔12). Tasha Morrison golden is INACTIVE; every contract signer resolved to a golden contact |
+| 2026-12-03 | Issue #2 | Data steward asked that CPQ re-creations merge automatically. Rule `CpqRecreation` added (score 95, CPQ-only, exact name + CPQ dealer account + phone + role). Matcher change only: no new attribute, no reload. `sem-design data-product build`: **Build successful**. On the sample data only Dana Whitfield `CPQ-C-104882` ↔ `CPQ-C-104981` qualifies; Carter / Carter Jr., Bob / Robert Kessler and Kevin O'Brien stay in review. The Dana pair already waiting in review needs the steward to approve it once, or the record to be matched again; new re-creations merge on arrival |
