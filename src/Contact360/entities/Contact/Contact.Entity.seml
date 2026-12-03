@@ -281,6 +281,16 @@ matcher:
     binningExpressions:
     - expression: EmailNorm
   - _type: SemQLMatchRule
+    _name: CpqRecreation
+    label: 'CPQ re-creation: same name, dealer, phone and role'
+    color: md:green 600
+    condition: (Record1.EmailNorm IS NULL OR Record2.EmailNorm IS NULL OR Record1.EmailNorm <> Record2.EmailNorm) AND Record1.PublisherID = 'CPQ' AND Record2.PublisherID = 'CPQ' AND Record1.CpqAccountId IS NOT NULL AND Record1.CpqAccountId = Record2.CpqAccountId AND Record1.PhoneNorm IS NOT NULL AND Record1.PhoneNorm = Record2.PhoneNorm AND Record1.FirstName IS NOT NULL AND UPPER(RTRIM(LTRIM(Record1.FirstName))) = UPPER(RTRIM(LTRIM(Record2.FirstName))) AND Record1.LastNameStd = Record2.LastNameStd AND Record1.Title IS NOT NULL AND Record2.Title IS NOT NULL AND CASE WHEN UPPER(RTRIM(LTRIM(Record1.Title))) = 'GM' THEN 'GENERAL MANAGER' WHEN UPPER(RTRIM(LTRIM(Record1.Title))) = 'GSM' THEN 'GENERAL SALES MANAGER' WHEN UPPER(RTRIM(LTRIM(Record1.Title))) = 'DP' THEN 'DEALER PRINCIPAL' WHEN UPPER(RTRIM(LTRIM(Record1.Title))) = 'CFO' THEN 'CHIEF FINANCIAL OFFICER' WHEN UPPER(RTRIM(LTRIM(Record1.Title))) = 'COO' THEN 'CHIEF OPERATING OFFICER' WHEN UPPER(RTRIM(LTRIM(Record1.Title))) = 'CEO' THEN 'CHIEF EXECUTIVE OFFICER' ELSE UPPER(RTRIM(LTRIM(Record1.Title))) END = CASE WHEN UPPER(RTRIM(LTRIM(Record2.Title))) = 'GM' THEN 'GENERAL MANAGER' WHEN UPPER(RTRIM(LTRIM(Record2.Title))) = 'GSM' THEN 'GENERAL SALES MANAGER' WHEN UPPER(RTRIM(LTRIM(Record2.Title))) = 'DP' THEN 'DEALER PRINCIPAL' WHEN UPPER(RTRIM(LTRIM(Record2.Title))) = 'CFO' THEN 'CHIEF FINANCIAL OFFICER' WHEN UPPER(RTRIM(LTRIM(Record2.Title))) = 'COO' THEN 'CHIEF OPERATING OFFICER' WHEN UPPER(RTRIM(LTRIM(Record2.Title))) = 'CEO' THEN 'CHIEF EXECUTIVE OFFICER' ELSE UPPER(RTRIM(LTRIM(Record2.Title))) END
+    matchScore: 95
+    description: 'Two CPQ records with the same first and last name (no short forms), the same CPQ dealer account, the same phone (any format) and the same role (GM = General Manager): a rep re-created the contact. Merged automatically, with the rule recorded in the lineage. Different roles, short forms or email typos stay in review.'
+    documentation: 'Two CPQ records with the same first and last name (no short forms), the same CPQ dealer account, the same phone (any format) and the same role (GM = General Manager): a rep re-created the contact. Merged automatically, with the rule recorded in the lineage. Different roles, short forms or email typos stay in review.'
+    binningExpressions:
+    - expression: PhoneNorm
+  - _type: SemQLMatchRule
     _name: SimilarEmailSameName
     label: Email typo, same name and dealer
     color: md:amber 700

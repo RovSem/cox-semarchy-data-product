@@ -134,6 +134,22 @@ SAME_DEALER = ("(Record1.DealerAccountNorm = Record2.DealerAccountNorm OR "
 SAME_PERSON_NAME = "Record1.LastNameStd = Record2.LastNameStd AND Record1.FirstNameStd = Record2.FirstNameStd"
 EMAILS_DIFFER = "(Record1.EmailNorm IS NULL OR Record2.EmailNorm IS NULL OR Record1.EmailNorm <> Record2.EmailNorm)"
 
+# Same role, with the usual dealership abbreviations resolved (GM = General Manager). Compared inside the
+# match rule only: no new attribute, so the upgrade adds no column and reloads nothing.
+ROLE_ABBREVIATIONS = {
+    "GM": "GENERAL MANAGER", "GSM": "GENERAL SALES MANAGER", "DP": "DEALER PRINCIPAL",
+    "CFO": "CHIEF FINANCIAL OFFICER", "COO": "CHIEF OPERATING OFFICER", "CEO": "CHIEF EXECUTIVE OFFICER",
+}
+def _role(rec):
+    t = _trim_upper(f"{rec}.Title")
+    return ("CASE " + " ".join(f"WHEN {t} = '{short}' THEN '{full}'" for short, full in ROLE_ABBREVIATIONS.items())
+            + f" ELSE {t} END")
+SAME_ROLE = f"Record1.Title IS NOT NULL AND Record2.Title IS NOT NULL AND {_role('Record1')} = {_role('Record2')}"
+SAME_EXACT_NAME = (f"Record1.FirstName IS NOT NULL AND {_trim_upper('Record1.FirstName')} = {_trim_upper('Record2.FirstName')} "
+                   "AND Record1.LastNameStd = Record2.LastNameStd")
+BOTH_CPQ = "Record1.PublisherID = 'CPQ' AND Record2.PublisherID = 'CPQ'"
+SAME_CPQ_ACCOUNT = "Record1.CpqAccountId IS NOT NULL AND Record1.CpqAccountId = Record2.CpqAccountId"
+
 # ---------------------------------------------------------------------------
 # Model definition
 # ---------------------------------------------------------------------------
@@ -300,8 +316,8 @@ CFG = {
     "description": "Contact360 - Cox Automotive dealer contacts mastered across CPQ, Salesforce and Data 360, "
                    "with the CPQ contracts that name a contact as signer.",
 
-    # Matching. Same email merges automatically (score above the EXCLUSIVE threshold of 90); every other
-    # signal scores below it and lands as a suggested merge for a steward to approve or reject.
+    # Matching. Same email, and a CPQ re-creation (two CPQ records, same exact name, CPQ dealer account, phone
+    # and role), merge automatically (score above the EXCLUSIVE threshold of 90); every other signal scores below it and lands as a suggested merge for a steward to approve or reject.
     "fuzzy": {
         "Contact": {
             "mergeThreshold": 90,
@@ -311,6 +327,15 @@ CFG = {
                                 "rule recorded in the lineage.",
                  "condition": "Record1.EmailNorm IS NOT NULL AND Record1.EmailNorm = Record2.EmailNorm",
                  "binning": ["EmailNorm"]},
+                {"_name": "CpqRecreation", "label": "CPQ re-creation: same name, dealer, phone and role",
+                 "color": "md:green 600", "matchScore": 95,
+                 "description": "Two CPQ records with the same first and last name (no short forms), the same CPQ "
+                                "dealer account, the same phone (any format) and the same role (GM = General "
+                                "Manager): a rep re-created the contact. Merged automatically, with the rule "
+                                "recorded in the lineage. Different roles, short forms or email typos stay in review.",
+                 "condition": (f"{EMAILS_DIFFER} AND {BOTH_CPQ} AND {SAME_CPQ_ACCOUNT} AND Record1.PhoneNorm IS NOT NULL "
+                               f"AND Record1.PhoneNorm = Record2.PhoneNorm AND {SAME_EXACT_NAME} AND {SAME_ROLE}"),
+                 "binning": ["PhoneNorm"]},
                 {"_name": "SimilarEmailSameName", "label": "Email typo, same name and dealer",
                  "color": "md:amber 700", "matchScore": 85,
                  "description": "Emails differ by a small typo, same last name, same dealer. Suggested for steward review.",
